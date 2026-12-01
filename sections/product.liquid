@@ -70,8 +70,8 @@
                     {% else %}
                       {{
                         media
-                        | image_url: width: 1600
-                        | image_tag: width: 800, height: 1108, widths: '600, 800, 1200, 1600', sizes: '(min-width: 1024px) 585px, 100vw', class: 'size-full object-cover', alt: media.alt
+                        | image_url: width: media.preview_image.width
+                        | image_tag: width: 800, height: 1108, widths: '600, 800, 1200, 1600, 2000, 2400, 3200, 4000, 5000', sizes: '(min-width: 1024px) 585px, 100vw', class: 'size-full object-cover', alt: media.alt
                       }}
                   {% endcase %}
                 </div>
@@ -299,8 +299,8 @@
                   <div class="pointer-events-none absolute inset-0" aria-hidden="true">
                     {{
                       section.settings.subscribe_card_background_image
-                      | image_url: width: 900
-                      | image_tag: class: 'absolute size-full object-cover object-bottom', widths: '400, 600, 900', alt: ''
+                      | image_url: width: section.settings.subscribe_card_background_image.width
+                      | image_tag: class: 'absolute size-full object-cover object-bottom', widths: '400, 600, 900, 2000, 2400, 3200, 4000, 5000', alt: ''
                     }}
                   </div>
                 {% endif %}

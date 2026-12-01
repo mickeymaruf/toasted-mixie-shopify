@@ -67,10 +67,10 @@
         {% elsif section.settings.image %}
           {{
             section.settings.image
-            | image_url: width: 1200
+            | image_url: width: section.settings.image.width
             | image_tag:
               class: 'size-full object-contain',
-              widths: '400, 700, 1000, 1200',
+              widths: '400, 700, 1000, 1200, 1600, 2000, 2400, 3200',
               sizes: '(min-width: 64rem) 46vw, 90vw',
               alt: section.settings.image_alt
             | default: section.settings.image.alt
@@ -122,8 +122,8 @@
               <div class="pointer-events-none absolute inset-y-0 right-0 hidden w-[45%] sm:block">
                 {{
                   section.settings.bundle_image
-                  | image_url: width: 900
-                  | image_tag: class: 'size-full object-cover', alt: ''
+                  | image_url: width: section.settings.bundle_image.width
+                  | image_tag: class: 'size-full object-cover', widths: '600, 900, 1200, 1600, 2000, 2400', sizes: '(min-width: 64rem) 30vw, 45vw', alt: ''
                 }}
               </div>
             {% endif %}

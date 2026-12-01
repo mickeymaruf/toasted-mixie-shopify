@@ -40,7 +40,7 @@
     {% if block.settings.card_image %}
       {{
         block.settings.card_image
-        | image_url: width: 320
+        | image_url: width: block.settings.card_image.width
         | image_tag: width: 320, height: 189, class: 'h-full w-auto object-contain object-bottom', alt: flavor_name_plain
       }}
     {% else %}

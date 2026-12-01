@@ -21,11 +21,11 @@
   {% if block.settings.background_image %}
     {{
       block.settings.background_image
-      | image_url: width: 1200
+      | image_url: width: block.settings.background_image.width
       | image_tag:
         class: 'product-card-simple__background pointer-events-none absolute inset-0 size-full object-cover',
         loading: 'lazy',
-        widths: '600, 900, 1200',
+        widths: '600, 900, 1200, 2000, 2400, 3200, 4000, 5000',
         alt: ''
     }}
   {% endif %}
@@ -34,21 +34,21 @@
     {% if block.settings.image %}
       {{
         block.settings.image
-        | image_url: width: 1600
+        | image_url: width: block.settings.image.width
         | image_tag:
           class: 'product-card-simple__fruit absolute h-auto -translate-x-1/2 -translate-y-1/2 transition-transform duration-500 ease group-hover:scale-[1.05]',
           loading: 'lazy',
-          widths: '400, 600, 800, 1200, 1600',
+          widths: '400, 600, 800, 1200, 1600, 2000, 2400, 3200, 4000, 5000',
           alt: block.settings.alt_text | default: block.settings.image.alt
       }}
     {% elsif block.settings.product.featured_image %}
       {{
         block.settings.product.featured_image
-        | image_url: width: 1600
+        | image_url: width: block.settings.product.featured_image.width
         | image_tag:
           class: 'product-card-simple__fruit absolute h-auto -translate-x-1/2 -translate-y-1/2 transition-transform duration-500 ease group-hover:scale-[1.05]',
           loading: 'lazy',
-          widths: '400, 600, 800, 1200, 1600',
+          widths: '400, 600, 800, 1200, 1600, 2000, 2400, 3200, 4000, 5000',
           alt: block.settings.product.featured_image.alt
       }}
     {% endif %}
@@ -56,6 +56,9 @@
     {% liquid
       assign badge_sticker_desktop = block.settings.badge_sticker | default: block.settings.badge_sticker_mobile
       assign badge_sticker_phone = block.settings.badge_sticker_mobile | default: block.settings.badge_sticker
+      if badge_sticker_desktop.src contains '.svg'
+        assign badge_sticker_phone = badge_sticker_desktop
+      endif
       assign badge_sticker_desktop_widths = badge_sticker_desktop.width | append: ''
       assign badge_sticker_phone_widths = badge_sticker_phone.width | append: ''
     %}
@@ -93,6 +96,9 @@
     {% liquid
       assign flavor_sticker_desktop = block.settings.flavor_sticker | default: block.settings.flavor_sticker_mobile
       assign flavor_sticker_phone = block.settings.flavor_sticker_mobile | default: block.settings.flavor_sticker
+      if flavor_sticker_desktop.src contains '.svg'
+        assign flavor_sticker_phone = flavor_sticker_desktop
+      endif
       assign flavor_sticker_desktop_widths = flavor_sticker_desktop.width | append: ''
       assign flavor_sticker_phone_widths = flavor_sticker_phone.width | append: ''
     %}
@@ -170,22 +176,10 @@
     width: 38.63%;
   }
 
-  /* Mobile: bigger fruit, badge and flavor sticker. Must come after the base rules above so it wins. */
+  /* Mobile: fruit slightly larger; badge and flavor sticker keep the desktop sizes/positions. */
   @media screen and (max-width: 639px) {
     .product-card-simple__fruit {
-      width: 92%;
-    }
-
-    .product-card-simple__badge {
-      top: 6%;
-      left: 57%;
-      width: 43.2%;
-    }
-
-    .product-card-simple__flavor {
-      top: 62%;
-      left: -6%;
-      width: 60.8%;
+      width: 82%;
     }
   }
 

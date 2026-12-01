@@ -14,7 +14,7 @@
     {% if block.settings.icon %}
       {{
         block.settings.icon
-        | image_url: width: 202
+        | image_url: width: block.settings.icon.width
         | image_tag: width: 202, height: 202, class: 'size-full object-contain', alt: block.settings.label
       }}
     {% endif %}
