@@ -23,8 +23,7 @@
         "subheading": "",
         "subheading_mobile": "",
         "heading_color": "#f6f1ec",
-        "background_image": "shopify://shop_images/desktop_hero_2.png",
-        "background_image_mobile": "shopify://shop_images/mobile_ver_3_18d29789-cd1a-4146-90ff-3656e29486ce.png",
+        "background_image": "shopify://shop_images/Frame_2147230793-1.png",
         "show_gradient_overlay": false,
         "background_color": "#9ab2d5"
       }
@@ -324,7 +323,7 @@
                 "sticker_translate_y": -55,
                 "sticker_image_mobile": "shopify://shop_images/Group_170_2.png",
                 "sticker_position_mobile": "top_left",
-                "sticker_width_mobile": 200,
+                "sticker_width_mobile": 140,
                 "sticker_translate_x_mobile": 15,
                 "sticker_translate_y_mobile": -50
               },
@@ -402,6 +401,201 @@
         "heading": "<p>The Toasted Story</p>",
         "subheading": "",
         "background_color": "#9ab2d5",
+        "heading_color": "#212323",
+        "show_heading_background": false
+      }
+    },
+    "story_tiles_jkKqMR": {
+      "type": "story-tiles",
+      "blocks": {
+        "story_tile_row_f8tDih": {
+          "type": "story-tile-row",
+          "settings": {},
+          "blocks": {
+            "story_tile_text_hAqGtb": {
+              "type": "story-tile-text",
+              "settings": {
+                "heading": "<p>More open. More present. More here.</p>",
+                "heading_mobile": "",
+                "body": "",
+                "body_mobile": "",
+                "background_color": "#f9d5c0",
+                "text_color": "#212323",
+                "width": "1",
+                "mobile_order": "0",
+                "sticker_position": "top_right",
+                "sticker_width": 0,
+                "sticker_translate_x": 0,
+                "sticker_translate_y": 0,
+                "sticker_position_mobile": "top_right",
+                "sticker_width_mobile": 0,
+                "sticker_translate_x_mobile": 0,
+                "sticker_translate_y_mobile": 0
+              },
+              "blocks": {}
+            },
+            "story_tile_image_zpz6gF": {
+              "type": "story-tile-image",
+              "settings": {
+                "alt_text": "",
+                "show_grain": true,
+                "texture_opacity": 20,
+                "width": "1",
+                "mobile_order": "0",
+                "sticker_position": "top_right",
+                "sticker_width": 0,
+                "sticker_translate_x": 0,
+                "sticker_translate_y": 0,
+                "sticker_position_mobile": "top_right",
+                "sticker_width_mobile": 0,
+                "sticker_translate_x_mobile": 0,
+                "sticker_translate_y_mobile": 0
+              },
+              "blocks": {}
+            },
+            "story_tile_text_LpGgH9": {
+              "type": "story-tile-text",
+              "settings": {
+                "heading": "<p>More open. More present. More here.</p>",
+                "heading_mobile": "",
+                "body": "<p>A lighter ritual for being present in the moment.</p>",
+                "body_mobile": "",
+                "background_color": "#c2cbd4",
+                "text_color": "#212323",
+                "width": "1",
+                "mobile_order": "0",
+                "sticker_position": "top_right",
+                "sticker_width": 0,
+                "sticker_translate_x": 0,
+                "sticker_translate_y": 0,
+                "sticker_position_mobile": "top_right",
+                "sticker_width_mobile": 0,
+                "sticker_translate_x_mobile": 0,
+                "sticker_translate_y_mobile": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "story_tile_text_hAqGtb",
+            "story_tile_image_zpz6gF",
+            "story_tile_text_LpGgH9"
+          ]
+        },
+        "story_tile_row_iwjky6": {
+          "type": "story-tile-row",
+          "settings": {},
+          "blocks": {
+            "story_tile_image_6NtewC": {
+              "type": "story-tile-image",
+              "settings": {
+                "alt_text": "",
+                "show_grain": true,
+                "texture_opacity": 20,
+                "width": "1",
+                "mobile_order": "0",
+                "sticker_position": "top_right",
+                "sticker_width": 0,
+                "sticker_translate_x": 0,
+                "sticker_translate_y": 0,
+                "sticker_position_mobile": "top_right",
+                "sticker_width_mobile": 0,
+                "sticker_translate_x_mobile": 0,
+                "sticker_translate_y_mobile": 0
+              },
+              "blocks": {}
+            },
+            "story_tile_text_DVXLxY": {
+              "type": "story-tile-text",
+              "settings": {
+                "heading": "<p>Good rooms deserve better options.</p>",
+                "heading_mobile": "",
+                "body": "<p>Toasted belongs here. For premium venues, retailers, and partners who want a better option for the social moment.</p>",
+                "body_mobile": "",
+                "background_color": "#212323",
+                "text_color": "#f6f1ec",
+                "width": "2",
+                "mobile_order": "0",
+                "sticker_position": "top_right",
+                "sticker_width": 0,
+                "sticker_translate_x": 0,
+                "sticker_translate_y": 0,
+                "sticker_position_mobile": "top_right",
+                "sticker_width_mobile": 0,
+                "sticker_translate_x_mobile": 0,
+                "sticker_translate_y_mobile": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "story_tile_image_6NtewC",
+            "story_tile_text_DVXLxY"
+          ]
+        },
+        "story_tile_row_Wf7yjH": {
+          "type": "story-tile-row",
+          "settings": {},
+          "blocks": {
+            "story_tile_text_rGXtz7": {
+              "type": "story-tile-text",
+              "settings": {
+                "heading": "<p>A note from Danny.</p>",
+                "heading_mobile": "",
+                "body": "<p>We wanted a drink that helped you feel relaxed without checking out. Something light, tasteful, and made to be enjoyed any time of day.</p><p>This was built for those of us who ran out of options in today's social world.</p><p>Stay Toasted, my friends.<br/><em>Danny</em></p>",
+                "body_mobile": "",
+                "background_color": "#9ab2d5",
+                "text_color": "#212323",
+                "width": "2",
+                "mobile_order": "0",
+                "sticker_position": "top_right",
+                "sticker_width": 0,
+                "sticker_translate_x": 0,
+                "sticker_translate_y": 0,
+                "sticker_position_mobile": "top_right",
+                "sticker_width_mobile": 0,
+                "sticker_translate_x_mobile": 0,
+                "sticker_translate_y_mobile": 0
+              },
+              "blocks": {}
+            },
+            "story_tile_image_KQHGLQ": {
+              "type": "story-tile-image",
+              "settings": {
+                "alt_text": "",
+                "show_grain": true,
+                "texture_opacity": 20,
+                "width": "1",
+                "mobile_order": "0",
+                "sticker_position": "top_right",
+                "sticker_width": 0,
+                "sticker_translate_x": 0,
+                "sticker_translate_y": 0,
+                "sticker_position_mobile": "top_right",
+                "sticker_width_mobile": 0,
+                "sticker_translate_x_mobile": 0,
+                "sticker_translate_y_mobile": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "story_tile_text_rGXtz7",
+            "story_tile_image_KQHGLQ"
+          ]
+        }
+      },
+      "block_order": [
+        "story_tile_row_f8tDih",
+        "story_tile_row_iwjky6",
+        "story_tile_row_Wf7yjH"
+      ],
+      "disabled": true,
+      "name": "t:general.story_tiles",
+      "settings": {
+        "heading": "<p>The <em>Chill</em> Drink</p>",
+        "subheading": "A functional relaxation beverage made with real fruit",
+        "background_color": "#F6F1EC",
         "heading_color": "#212323",
         "show_heading_background": false
       }
@@ -526,7 +720,7 @@
           "name": "t:general.gallery_video",
           "settings": {
             "video": "shopify://files/videos/0819.mov",
-            "thumbnail": "shopify://shop_images/picz_10.png",
+            "thumbnail": "shopify://shop_images/picz_23201cfd-1321-47c2-b526-aa2a671c13e2.png",
             "alt_text": "",
             "placeholder_text": "Video coming soon"
           },
@@ -535,28 +729,7 @@
         "gallery_image_iVbVNc": {
           "type": "gallery-image",
           "settings": {
-            "image": "shopify://shop_images/picz_12.png",
-            "alt_text": "",
-            "placeholder_text": "Image coming soon"
-          },
-          "blocks": {}
-        },
-        "gallery_video_nyQwPN": {
-          "type": "gallery-video",
-          "name": "t:general.gallery_video",
-          "settings": {
-            "video": "shopify://files/videos/0819(1)d.mov",
-            "thumbnail": "shopify://shop_images/picz_15.png",
-            "alt_text": "",
-            "placeholder_text": "Video coming soon"
-          },
-          "blocks": {}
-        },
-        "gallery_image_XrgW9a": {
-          "type": "gallery-image",
-          "name": "t:general.gallery_image",
-          "settings": {
-            "image": "shopify://shop_images/picz_22.png",
+            "image": "shopify://shop_images/picz-1_e1dc142c-abe7-4a63-b933-cce278ad2bd8.png",
             "alt_text": "",
             "placeholder_text": "Image coming soon"
           },
@@ -567,7 +740,7 @@
           "name": "t:general.gallery_video",
           "settings": {
             "video": "shopify://files/videos/IMG_7803 (1).MOV",
-            "thumbnail": "shopify://shop_images/picz_18.png",
+            "thumbnail": "shopify://shop_images/picz-2_859761b1-a7c3-4248-8414-a3ff9ee422fd.png",
             "alt_text": "",
             "placeholder_text": "Video coming soon"
           },
@@ -577,7 +750,28 @@
           "type": "gallery-image",
           "name": "t:general.gallery_image",
           "settings": {
-            "image": "shopify://shop_images/picz_11.png",
+            "image": "shopify://shop_images/picz-3_df90fe3b-bd8a-4f85-8db2-c0e891115a27.png",
+            "alt_text": "",
+            "placeholder_text": "Image coming soon"
+          },
+          "blocks": {}
+        },
+        "gallery_video_nyQwPN": {
+          "type": "gallery-video",
+          "name": "t:general.gallery_video",
+          "settings": {
+            "video": "shopify://files/videos/0819(1)d.mov",
+            "thumbnail": "shopify://shop_images/picz-4_48af9293-2881-49b1-9e83-066d8c2161fd.png",
+            "alt_text": "",
+            "placeholder_text": "Video coming soon"
+          },
+          "blocks": {}
+        },
+        "gallery_image_XrgW9a": {
+          "type": "gallery-image",
+          "name": "t:general.gallery_image",
+          "settings": {
+            "image": "shopify://shop_images/picz-5_f04357cb-9867-4e77-8009-7fce23e41e7b.png",
             "alt_text": "",
             "placeholder_text": "Image coming soon"
           },
@@ -598,7 +792,28 @@
           "type": "gallery-image",
           "name": "t:general.gallery_image",
           "settings": {
-            "image": "shopify://shop_images/picz_21.png",
+            "image": "shopify://shop_images/picz-7_bde9de10-7b91-431b-9165-12d0744f1780.png",
+            "alt_text": "",
+            "placeholder_text": "Image coming soon"
+          },
+          "blocks": {}
+        },
+        "gallery_video_PkUiVi": {
+          "type": "gallery-video",
+          "name": "t:general.gallery_video",
+          "settings": {
+            "video": "shopify://files/videos/BO REV.mp4",
+            "thumbnail": "shopify://shop_images/picz-8_7358e645-76e7-4311-ace0-9cc9c5ced115.png",
+            "alt_text": "",
+            "placeholder_text": "Video coming soon"
+          },
+          "blocks": {}
+        },
+        "gallery_image_hJxh8W": {
+          "type": "gallery-image",
+          "name": "t:general.gallery_image",
+          "settings": {
+            "image": "shopify://shop_images/picz-9_8bf383f9-cf21-43b9-8574-9d7e5c785c9d.png",
             "alt_text": "",
             "placeholder_text": "Image coming soon"
           },
@@ -608,16 +823,18 @@
       "block_order": [
         "gallery_video_gXakGr",
         "gallery_image_iVbVNc",
-        "gallery_video_nyQwPN",
-        "gallery_image_XrgW9a",
         "gallery_video_FNnfzg",
         "gallery_image_bGAgEh",
+        "gallery_video_nyQwPN",
+        "gallery_image_XrgW9a",
         "gallery_video_Jr3RC3",
-        "gallery_image_NKnwre"
+        "gallery_image_NKnwre",
+        "gallery_video_PkUiVi",
+        "gallery_image_hJxh8W"
       ],
       "name": "t:general.gruns_gallery",
       "settings": {
-        "heading": "<p>People love Toasted!</p>",
+        "heading": "<p>The People Love Toasted!</p>",
         "heading_mobile": "",
         "enable_slide_border": true,
         "enable_autoplay": false,
@@ -635,6 +852,7 @@
     "hero_banner_AFPte7",
     "feature_story_grid_pW6jiq",
     "story_tiles_gg9aqG",
+    "story_tiles_jkKqMR",
     "gruns_product_list_simple_mgnb4p",
     "gruns_find_toasted_simple_8wjfyP",
     "built_on_trust_4NiRYR",

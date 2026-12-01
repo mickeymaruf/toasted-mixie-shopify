@@ -9,10 +9,6 @@
 {% if block.settings.heading != blank %}
   {% liquid
     assign accessible_button_text = block.settings.button_text_color
-    assign button_contrast = accessible_button_text | color_contrast: block.settings.button_background_color
-    if button_contrast < 4.5
-      assign accessible_button_text = '#212323'
-    endif
   %}
   <div
     class="relative flex w-full flex-col items-center gap-[15px] rounded-2xl shadow-[-2px_2px_3.5px_rgba(0,0,0,0.1)] sm:flex-row sm:items-center sm:gap-[37px] sm:px-[30px] sm:py-[18px]"

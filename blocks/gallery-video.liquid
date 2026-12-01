@@ -24,7 +24,7 @@
             disablePictureInPicture
             disableRemotePlayback
             {% if block.settings.thumbnail %}
-              poster="{{ block.settings.thumbnail | image_url: width: 600 }}"
+              poster="{{ block.settings.thumbnail | image_url: width: 1200 }}"
             {% endif %}
             data-gallery-video
           >
@@ -46,10 +46,10 @@
     {% elsif block.settings.thumbnail %}
       {{
         block.settings.thumbnail
-        | image_url: width: 600
+        | image_url: width: 1200
         | image_tag:
           class: 'absolute inset-0 block size-full object-cover',
-          widths: '160, 200, 220, 252, 400, 600',
+          widths: '160, 200, 220, 252, 400, 600, 800, 1000, 1200',
           sizes: '(min-width: 64rem) 252px, (min-width: 48rem) 220px, (min-width: 40rem) 200px, 160px',
           alt: block.settings.alt_text
       }}

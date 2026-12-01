@@ -23,9 +23,8 @@
         "subheading": "",
         "subheading_mobile": "",
         "heading_color": "#f6f1ec",
-        "background_image": "shopify://shop_images/desktop_hero_4.png",
-        "background_image_mobile": "shopify://shop_images/mobile_ver_5.png",
-        "show_gradient_overlay": true,
+        "background_image": "shopify://shop_images/Frame_2147230794.png",
+        "show_gradient_overlay": false,
         "background_color": "#f6f1ec"
       }
     },
@@ -269,7 +268,7 @@
           "name": "t:general.gallery_video",
           "settings": {
             "video": "shopify://files/videos/0819.mov",
-            "thumbnail": "shopify://shop_images/picz_10.png",
+            "thumbnail": "shopify://shop_images/picz_23201cfd-1321-47c2-b526-aa2a671c13e2.png",
             "alt_text": "",
             "placeholder_text": "Video coming soon"
           },
@@ -278,28 +277,7 @@
         "gallery_image_iVbVNc": {
           "type": "gallery-image",
           "settings": {
-            "image": "shopify://shop_images/picz_12.png",
-            "alt_text": "",
-            "placeholder_text": "Image coming soon"
-          },
-          "blocks": {}
-        },
-        "gallery_video_nyQwPN": {
-          "type": "gallery-video",
-          "name": "t:general.gallery_video",
-          "settings": {
-            "video": "shopify://files/videos/0819(1)d.mov",
-            "thumbnail": "shopify://shop_images/picz_15.png",
-            "alt_text": "",
-            "placeholder_text": "Video coming soon"
-          },
-          "blocks": {}
-        },
-        "gallery_image_XrgW9a": {
-          "type": "gallery-image",
-          "name": "t:general.gallery_image",
-          "settings": {
-            "image": "shopify://shop_images/picz_22.png",
+            "image": "shopify://shop_images/picz-1_e1dc142c-abe7-4a63-b933-cce278ad2bd8.png",
             "alt_text": "",
             "placeholder_text": "Image coming soon"
           },
@@ -310,7 +288,7 @@
           "name": "t:general.gallery_video",
           "settings": {
             "video": "shopify://files/videos/IMG_7803 (1).MOV",
-            "thumbnail": "shopify://shop_images/picz_18.png",
+            "thumbnail": "shopify://shop_images/picz-2_859761b1-a7c3-4248-8414-a3ff9ee422fd.png",
             "alt_text": "",
             "placeholder_text": "Video coming soon"
           },
@@ -320,7 +298,28 @@
           "type": "gallery-image",
           "name": "t:general.gallery_image",
           "settings": {
-            "image": "shopify://shop_images/picz_11.png",
+            "image": "shopify://shop_images/picz-3_df90fe3b-bd8a-4f85-8db2-c0e891115a27.png",
+            "alt_text": "",
+            "placeholder_text": "Image coming soon"
+          },
+          "blocks": {}
+        },
+        "gallery_video_nyQwPN": {
+          "type": "gallery-video",
+          "name": "t:general.gallery_video",
+          "settings": {
+            "video": "shopify://files/videos/0819(1)d.mov",
+            "thumbnail": "shopify://shop_images/picz-4_48af9293-2881-49b1-9e83-066d8c2161fd.png",
+            "alt_text": "",
+            "placeholder_text": "Video coming soon"
+          },
+          "blocks": {}
+        },
+        "gallery_image_XrgW9a": {
+          "type": "gallery-image",
+          "name": "t:general.gallery_image",
+          "settings": {
+            "image": "shopify://shop_images/picz-5_f04357cb-9867-4e77-8009-7fce23e41e7b.png",
             "alt_text": "",
             "placeholder_text": "Image coming soon"
           },
@@ -341,7 +340,28 @@
           "type": "gallery-image",
           "name": "t:general.gallery_image",
           "settings": {
-            "image": "shopify://shop_images/picz_21.png",
+            "image": "shopify://shop_images/picz-7_bde9de10-7b91-431b-9165-12d0744f1780.png",
+            "alt_text": "",
+            "placeholder_text": "Image coming soon"
+          },
+          "blocks": {}
+        },
+        "gallery_video_PkUiVi": {
+          "type": "gallery-video",
+          "name": "t:general.gallery_video",
+          "settings": {
+            "video": "shopify://files/videos/BO REV.mp4",
+            "thumbnail": "shopify://shop_images/picz-8_7358e645-76e7-4311-ace0-9cc9c5ced115.png",
+            "alt_text": "",
+            "placeholder_text": "Video coming soon"
+          },
+          "blocks": {}
+        },
+        "gallery_image_hJxh8W": {
+          "type": "gallery-image",
+          "name": "t:general.gallery_image",
+          "settings": {
+            "image": "shopify://shop_images/picz-9_8bf383f9-cf21-43b9-8574-9d7e5c785c9d.png",
             "alt_text": "",
             "placeholder_text": "Image coming soon"
           },
@@ -351,12 +371,14 @@
       "block_order": [
         "gallery_video_gXakGr",
         "gallery_image_iVbVNc",
-        "gallery_video_nyQwPN",
-        "gallery_image_XrgW9a",
         "gallery_video_FNnfzg",
         "gallery_image_bGAgEh",
+        "gallery_video_nyQwPN",
+        "gallery_image_XrgW9a",
         "gallery_video_Jr3RC3",
-        "gallery_image_NKnwre"
+        "gallery_image_NKnwre",
+        "gallery_video_PkUiVi",
+        "gallery_image_hJxh8W"
       ],
       "name": "t:general.gruns_gallery",
       "settings": {
@@ -688,6 +710,80 @@
         "padding_top_mobile": 48,
         "padding_bottom_mobile": 48
       }
+    },
+    "gruns_product_list_flavors_HMA": {
+      "type": "gruns-product-list",
+      "blocks": {
+        "product_card_kPnEQx": {
+          "type": "product-card",
+          "settings": {
+            "product": "blood-orange",
+            "background_image": "shopify://shop_images/Frame_2147236000.svg",
+            "image": "shopify://shop_images/Group_8_1.png",
+            "use_lottie_animation": false,
+            "flavor_name": "Blood Orange",
+            "flavor_name_color": "#b70141",
+            "description": "Bright. Smooth. Golden-hour ready.",
+            "price_text": "As low as $4.00 per can",
+            "button_label": "Add To Cart",
+            "button_background_color": "#212323",
+            "button_text_color": "#f6f1ec",
+            "show_learn_more": true,
+            "learn_more_label": ""
+          },
+          "blocks": {}
+        },
+        "product_card_CEY8Xa": {
+          "type": "product-card",
+          "settings": {
+            "product": "berry-acai",
+            "background_image": "shopify://shop_images/Frame_2147236002.svg",
+            "image": "shopify://shop_images/Group_5.png",
+            "use_lottie_animation": false,
+            "flavor_name": "Berry Acai",
+            "flavor_name_color": "#5e1a79",
+            "description": "Deep. Juicy. Easy to enjoy.",
+            "price_text": "As low as $4.00 per can",
+            "button_label": "Add To Cart",
+            "button_background_color": "#212323",
+            "button_text_color": "#f6f1ec",
+            "show_learn_more": true,
+            "learn_more_label": ""
+          },
+          "blocks": {}
+        },
+        "product_card_PVhUHH": {
+          "type": "product-card",
+          "settings": {
+            "product": "ginger-lime",
+            "background_image": "shopify://shop_images/Frame_2147236003.svg",
+            "image": "shopify://shop_images/Group_7_1.png",
+            "use_lottie_animation": false,
+            "flavor_name": "Ginger Lime",
+            "flavor_name_color": "#215332",
+            "description": "Crisp. Lively. Clean finish.",
+            "price_text": "As low as $4.00 per can",
+            "button_label": "Add To Cart",
+            "button_background_color": "#212323",
+            "button_text_color": "#f6f1ec",
+            "show_learn_more": true,
+            "learn_more_label": ""
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "product_card_kPnEQx",
+        "product_card_CEY8Xa",
+        "product_card_PVhUHH"
+      ],
+      "name": "t:general.product_list",
+      "settings": {
+        "overlap_previous_section": false,
+        "heading": "Choose Your Flavor",
+        "background_color": "#9ab2d5",
+        "heading_color": "#212323"
+      }
     }
   },
   "order": [
@@ -696,8 +792,9 @@
     "bundle_builder_gPVQwm",
     "chill_ingredients_k3Pq9x",
     "gruns_product_list_simple_xRbGxz",
-    "gruns_gallery_hJaXd3",
     "ingredient_highlights_rqAjmH",
+    "gruns_product_list_flavors_HMA",
+    "gruns_gallery_hJaXd3",
     "reviews_jrdVGD",
     "gruns_find_toasted_UgytHC",
     "faq_pills_grid_mF4J3y"

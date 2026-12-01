@@ -45,6 +45,17 @@
   .quality-badges-card .shopify-block {
     display: contents;
   }
+  /* Figma mobile reference centers the COA quality-section heading, not the data table. */
+  @media (max-width: 639px) {
+    .quality-badges-card .quality-badges-content {
+      align-items: center;
+      text-align: center;
+    }
+    .quality-badges-card .quality-badges-content > div:first-child {
+      max-width: 100%;
+      text-wrap: balance;
+    }
+  }
 {% endstylesheet %}
 
 {% schema %}

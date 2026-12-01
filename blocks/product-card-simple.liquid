@@ -34,21 +34,21 @@
     {% if block.settings.image %}
       {{
         block.settings.image
-        | image_url: width: 800
+        | image_url: width: 1600
         | image_tag:
           class: 'product-card-simple__fruit absolute h-auto -translate-x-1/2 -translate-y-1/2 transition-transform duration-500 ease group-hover:scale-[1.05]',
           loading: 'lazy',
-          widths: '400, 600, 800',
+          widths: '400, 600, 800, 1200, 1600',
           alt: block.settings.alt_text | default: block.settings.image.alt
       }}
     {% elsif block.settings.product.featured_image %}
       {{
         block.settings.product.featured_image
-        | image_url: width: 800
+        | image_url: width: 1600
         | image_tag:
           class: 'product-card-simple__fruit absolute h-auto -translate-x-1/2 -translate-y-1/2 transition-transform duration-500 ease group-hover:scale-[1.05]',
           loading: 'lazy',
-          widths: '400, 600, 800',
+          widths: '400, 600, 800, 1200, 1600',
           alt: block.settings.product.featured_image.alt
       }}
     {% endif %}

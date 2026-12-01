@@ -45,6 +45,15 @@
       padding-bottom: {{ section.settings.padding_bottom }}px !important;
     }
   }
+  @media (max-width: 639px) {
+    .faq-pills-grid__inner > div:first-child {
+      align-items: center;
+      text-align: center;
+    }
+    .faq-pills-grid__inner > div:first-child h2 {
+      text-align: center;
+    }
+  }
 {% endstylesheet %}
 
 {% schema %}

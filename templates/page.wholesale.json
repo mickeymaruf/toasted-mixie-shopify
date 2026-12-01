@@ -23,8 +23,8 @@
         "subheading": "<p>A premium functional relaxation beverage made for social moments.</p>",
         "subheading_mobile": "",
         "heading_color": "#f6f1ec",
-        "background_image": "shopify://shop_images/Frame_2147230792_2_6dfd51a5-14d2-4982-8cb1-545e14524c16.png",
-        "show_gradient_overlay": true,
+        "background_image": "shopify://shop_images/Frame_2147230793_308b6830-d06f-4584-9eb7-9559bbea4dc7.png",
+        "show_gradient_overlay": false,
         "background_color": "#f6f1ec"
       }
     },
@@ -144,7 +144,7 @@
         "promo_card_KpLmY3": {
           "type": "promo_card",
           "settings": {
-            "image": "shopify://shop_images/Frame_2147230615.png",
+            "image": "shopify://shop_images/Frame_2147230615_f80ae192-c733-4bc6-8f5d-c010f34e4901.png",
             "title": "Venues",
             "description": "Ready to serve. No prep. Premium functional option. COA available. Adults 21+ only."
           }
@@ -152,7 +152,7 @@
         "promo_card_kenb3Q": {
           "type": "promo_card",
           "settings": {
-            "image": "shopify://shop_images/Frame_2147230614_ca7c1979-a563-4c98-be77-e47f6cf368e6.png",
+            "image": "shopify://shop_images/Frame_2147230614_140f6883-2ac9-49fa-85bd-d558a7db210a.png",
             "title": "Retailers",
             "description": "Fruit-forward flavors. Functional by Design. Built for the premium beverage set. Adults 21+ only."
           }

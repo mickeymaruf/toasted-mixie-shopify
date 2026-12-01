@@ -4,6 +4,7 @@
   assign email_address = section.settings.email_address
   assign phone_number = section.settings.phone_number
   assign instagram_link = section.settings.instagram_link
+  assign facebook_link = section.settings.facebook_link
   assign youtube_link = section.settings.youtube_link
   assign tiktok_link = section.settings.tiktok_link
   assign button_text = section.settings.button_text
@@ -22,9 +23,9 @@
 >
   <div class="mx-auto flex w-full max-w-[1440px] flex-col gap-10 px-5 py-12 sm:px-8 sm:py-16 md:px-12 lg:gap-[80px] lg:px-[120px] lg:pt-[70px] lg:pb-[100px]">
     <div class="flex flex-col gap-10 lg:flex-row lg:items-center lg:gap-[100px]">
-      <div class="flex min-w-0 flex-col gap-8 lg:flex-1 lg:gap-[30px]">
+      <div class="flex min-w-0 flex-col items-center gap-8 text-center lg:flex-1 lg:items-start lg:text-left lg:gap-[30px]">
         {% if heading != blank or subheading != blank %}
-          <div class="flex flex-col gap-3 lg:gap-[20px]">
+          <div class="flex flex-col items-center gap-3 lg:items-start lg:gap-[20px]">
             {% if heading != blank %}
               {%- assign contact_heading_tag = 'h2' -%}
               {%- if template.name == 'page' and template.suffix == 'contact-us' -%}
@@ -44,7 +45,7 @@
         {% endif %}
 
         {% if email_address != blank %}
-          <div class="flex flex-col gap-2 lg:gap-[10px]">
+          <div class="flex flex-col items-center gap-2 lg:items-start lg:gap-[10px]">
             <p class="text-[18px] leading-[1.5] font-medium lg:text-[24px]">
               {{ 'sections.help_contact.email_label' | t }}
             </p>
@@ -55,7 +56,7 @@
         {% endif %}
 
         {% if phone_number != blank %}
-          <div class="flex flex-col gap-2 lg:gap-[10px]">
+          <div class="flex flex-col items-center gap-2 lg:items-start lg:gap-[10px]">
             <p class="text-[18px] leading-[1.5] font-medium lg:text-[24px]">
               {{ 'sections.help_contact.phone_label' | t }}
             </p>
@@ -65,29 +66,56 @@
           </div>
         {% endif %}
 
-        {% if instagram_link != blank or youtube_link != blank or tiktok_link != blank %}
-          <div class="flex flex-col gap-2 lg:gap-[10px]">
+        {% if facebook_link != blank or instagram_link != blank or youtube_link != blank or tiktok_link != blank %}
+          <div class="flex flex-col items-center gap-2 lg:items-start lg:gap-[10px]">
             <p class="text-[18px] leading-[1.5] font-medium lg:text-[24px]">
               {{ 'sections.help_contact.follow_us_label' | t }}
             </p>
 
-            <div class="flex items-center gap-[15px]">
+            <div class="flex items-center justify-center gap-[12px] lg:justify-start">
+              {% if facebook_link != blank %}
+                <a
+                  href="{{ facebook_link }}"
+                  class="block size-[40px] shrink-0 transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2"
+                  aria-label="Facebook"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <img src="{{ 'icon-social-facebook.svg' | asset_url }}" alt="" width="40" height="40" class="size-full object-contain" loading="lazy">
+                </a>
+              {% endif %}
+
               {% if instagram_link != blank %}
                 <a
                   href="{{ instagram_link }}"
-                  class="flex size-[50px] shrink-0 items-center justify-center rounded-full bg-[var(--help-contact-button-bg)] text-[var(--help-contact-button-text)] transition-opacity hover:opacity-85"
+                  class="shrink-0 transition-opacity duration-150 hover:opacity-85"
                   aria-label="{{ 'general.accessibility.instagram' | t }}"
                   target="_blank"
                   rel="noopener"
                 >
-                  <span class="block size-[25px]">{{ 'icon-instagram.svg' | inline_asset_content }}</span>
+                  {% if section.settings.instagram_icon %}
+                    {{
+                      section.settings.instagram_icon
+                      | image_url: width: 100
+                      | image_tag: class: 'size-[30.226px] object-contain xl:size-[40px]', alt: 'Instagram'
+                    }}
+                  {% else %}
+                    <img
+                      src="{{ 'icon-social-instagram.svg' | asset_url }}"
+                      alt="Instagram"
+                      class="size-[30.226px] object-contain xl:size-[40px]"
+                      width="40"
+                      height="40"
+                      loading="lazy"
+                    >
+                  {% endif %}
                 </a>
               {% endif %}
 
               {% if youtube_link != blank %}
                 <a
                   href="{{ youtube_link }}"
-                  class="block size-[50px] shrink-0"
+                  class="block size-[40px] shrink-0"
                   aria-label="{{ 'general.accessibility.youtube' | t }}"
                   target="_blank"
                   rel="noopener"
@@ -96,8 +124,8 @@
                     src="{{ 'icon-youtube-social.svg' | asset_url }}"
                     alt=""
                     class="size-full"
-                    width="50"
-                    height="50"
+                    width="40"
+                    height="40"
                     loading="lazy"
                   >
                 </a>
@@ -106,12 +134,12 @@
               {% if tiktok_link != blank %}
                 <a
                   href="{{ tiktok_link }}"
-                  class="flex size-[50px] shrink-0 items-center justify-center rounded-full bg-[var(--help-contact-button-bg)] text-[var(--help-contact-button-text)] transition-opacity hover:opacity-85"
+                  class="flex size-[40px] shrink-0 items-center justify-center rounded-full bg-[var(--help-contact-button-bg)] text-[var(--help-contact-button-text)] transition-opacity hover:opacity-85"
                   aria-label="{{ 'general.accessibility.tiktok' | t }}"
                   target="_blank"
                   rel="noopener"
                 >
-                  <span class="block size-[22px]">{{ 'icon-tiktok.svg' | inline_asset_content }}</span>
+                  <span class="block size-[18px]">{{ 'icon-tiktok.svg' | inline_asset_content }}</span>
                 </a>
               {% endif %}
             </div>
@@ -213,7 +241,7 @@
             section.settings.address_image
             | image_url: width: 2000
             | image_tag:
-              class: 'absolute inset-0 size-full grayscale object-cover object-bottom',
+              class: 'absolute inset-0 size-full object-cover object-bottom',
               widths: '750, 1100, 1500, 2000',
               sizes: '100vw',
               loading: 'lazy',
@@ -223,7 +251,7 @@
           <img
             src="{{ 'help-contact-address.jpg' | asset_url }}"
             alt=""
-            class="absolute inset-0 size-full grayscale object-cover object-bottom"
+            class="absolute inset-0 size-full object-cover object-bottom"
             loading="lazy"
             width="1600"
             height="817"
@@ -259,6 +287,41 @@
   .help-contact__textarea::-webkit-scrollbar {
     display: none;
   }
+
+/* Contact Us — Social Icons */
+
+.help-contact a[href*="facebook.com"],
+.help-contact a[href*="instagram.com"],
+.help-contact a[href*="youtube.com"],
+.help-contact a[href*="tiktok.com"] {
+  display: flex;
+  width: 50px !important;
+  height: 50px !important;
+  flex: 0 0 50px;
+  align-items: center;
+  justify-content: center;
+}
+
+.help-contact a[href*="facebook.com"] img,
+.help-contact a[href*="instagram.com"] img,
+.help-contact a[href*="youtube.com"] img {
+  display: block;
+  width: 50px !important;
+  height: 50px !important;
+  object-fit: contain;
+}
+
+.help-contact a[href*="tiktok.com"] span {
+  display: block;
+  width: 23px !important;
+  height: 23px !important;
+}
+
+.help-contact a[href*="tiktok.com"] svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
 {% endstylesheet %}
 
 {% schema %}
@@ -301,6 +364,16 @@
       "type": "url",
       "id": "instagram_link",
       "label": "t:labels.instagram_link"
+    },
+    {
+      "type": "image_picker",
+      "id": "instagram_icon",
+      "label": "Instagram icon"
+    },
+    {
+      "type": "url",
+      "id": "facebook_link",
+      "label": "Facebook URL"
     },
     {
       "type": "url",

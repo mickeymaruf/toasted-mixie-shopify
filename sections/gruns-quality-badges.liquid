@@ -10,19 +10,17 @@
   style="background-color: {{ section.settings.background_color }};"
 >
   <div class="pointer-events-none absolute inset-0" aria-hidden="true">
-    {% if section.settings.background_image.src contains 'Frame_2147236097' %}
-      <img src="{{ 'toasted-ginger-lime-card.webp' | asset_url }}" width="1600" height="308" class="absolute size-full object-cover object-bottom" alt="" loading="lazy" decoding="async">
-    {% elsif section.settings.background_image %}
+    {% if section.settings.background_image %}
       {{
         section.settings.background_image
-        | image_url: width: 1600
-        | image_tag: class: 'absolute size-full object-cover object-bottom', widths: '800, 1200, 1600', alt: '', loading: 'lazy'
+        | image_url: width: 3200
+        | image_tag: class: 'absolute size-full object-cover object-bottom', widths: '800, 1200, 1600, 2400, 3120', sizes: '100vw', alt: '', loading: 'lazy'
       }}
     {% endif %}
   </div>
 
   <div
-    class="relative mx-auto flex w-full max-w-[1200px] flex-col items-center gap-10 px-4 py-10 sm:px-6 md:px-10 lg:flex-row lg:items-center lg:gap-[20px] lg:px-[60px] lg:py-8 xl:px-0 xl:py-10"
+    class="gruns-quality-badges__layout relative mx-auto flex w-full max-w-[1200px] flex-col items-center gap-10 px-4 py-10 sm:px-6 md:px-10 lg:flex-row lg:items-center lg:gap-[20px] lg:px-[60px] lg:py-8 xl:px-0 xl:py-10"
   >
     {% render 'quality-badges-content',
       heading: section.settings.heading,
@@ -34,7 +32,7 @@
 
     {% if section.blocks.size > 0 %}
       <div
-        class="relative grid w-full grid-cols-2 items-start gap-3 max-lg:[--icon-badge-card-aspect-ratio:1/1] max-lg:[--icon-badge-card-height:auto] max-lg:[--icon-badge-card-width:100%] min-[420px]:max-lg:grid-cols-3 min-[560px]:max-lg:grid-cols-4 sm:max-lg:grid-cols-[repeat(auto-fill,minmax(150px,1fr))] sm:gap-[10px] lg:min-w-0 lg:flex-[1_0_0] lg:grid-cols-4 lg:[--icon-badge-card-aspect-ratio:1/1] lg:[--icon-badge-card-height:auto] lg:[--icon-badge-card-width:100%]"
+        class="gruns-quality-badges__grid relative grid w-full grid-cols-3 items-start gap-3 max-lg:[--icon-badge-card-aspect-ratio:1/1] max-lg:[--icon-badge-card-height:auto] max-lg:[--icon-badge-card-width:100%] min-[420px]:max-lg:grid-cols-3 min-[560px]:max-lg:grid-cols-3 sm:gap-[10px] lg:min-w-0 lg:flex-[1_0_0] lg:grid-cols-3 lg:[--icon-badge-card-aspect-ratio:1/1] lg:[--icon-badge-card-height:auto] lg:[--icon-badge-card-width:100%]"
       >
         {% content_for 'blocks' %}
       </div>
@@ -45,6 +43,90 @@
 {% stylesheet %}
   .gruns-quality-badges .shopify-block {
     display: contents;
+  }
+  /* Refinement of existing Toasted quality cards to follow the mobile and desktop reference proportions. */
+  @media (max-width: 1023px) {
+    .gruns-quality-badges .gruns-quality-badges__layout {
+      gap: 20px;
+      padding-top: 40px;
+      padding-bottom: 40px;
+    }
+    .gruns-quality-badges .quality-badges-content {
+      align-items: center;
+      text-align: center;
+      gap: 0;
+    }
+    .gruns-quality-badges .quality-badges-content > div:first-child {
+      width: 100%;
+      max-width: 343px;
+      font-size: 30px;
+      line-height: 1.05;
+      text-wrap: balance;
+    }
+    .gruns-quality-badges .gruns-quality-badges__grid {
+      width: 100%;
+      max-width: 340px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      --icon-badge-card-height: 124px;
+      --icon-badge-card-width: 100%;
+      --icon-badge-card-aspect-ratio: auto;
+    }
+    .gruns-quality-badges .icon-badge-card {
+      padding: 10px 5px;
+      gap: 7px;
+    }
+    .gruns-quality-badges .icon-badge-card p {
+      font-size: 12px;
+      line-height: 1.2;
+      white-space: normal;
+      overflow-wrap: normal;
+    }
+  }
+  @media (min-width: 1024px) {
+    .gruns-quality-badges .gruns-quality-badges__layout {
+      padding-top: 50px;
+      padding-bottom: 50px;
+    }
+    .gruns-quality-badges .gruns-quality-badges__grid {
+      flex: 0 1 533px;
+      max-width: 533px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+  }
+  /* 1440px Figma reference: 100px gutters, 589px heading, 533px 3-card row. */
+  @media (min-width: 1360px) {
+    .gruns-quality-badges .gruns-quality-badges__layout {
+      width: calc(100% - 200px);
+      max-width: 1240px;
+      padding-left: 0;
+      padding-right: 0;
+      justify-content: space-between;
+      gap: 0;
+    }
+    .gruns-quality-badges .quality-badges-content {
+      flex: 0 1 589px;
+      width: 589px;
+      max-width: 589px;
+      min-width: 0;
+    }
+    .gruns-quality-badges .gruns-quality-badges__grid {
+      flex: 0 0 533px;
+      width: 533px;
+      max-width: 533px;
+      gap: 20px;
+    }
+  }
+  /* Desktop Figma uses 62px Degular Bold, 0.95 line-height and -3% tracking
+     in a 589px column. Allow the text to wrap naturally into two balanced lines. */
+  @media (min-width: 1024px) {
+    .gruns-quality-badges .quality-badges-content > div:first-child {
+      font-size: clamp(44px, 4.31vw, 62px);
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      text-wrap: balance;
+    }
   }
 {% endstylesheet %}
 

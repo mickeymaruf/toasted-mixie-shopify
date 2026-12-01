@@ -660,6 +660,16 @@
     }
   }
 
+  @media (max-width: 39.9375rem) {
+    .gruns-hero-slide--frame-trial [data-hero-heading],
+    .gruns-hero-slide--frame-trial [data-hero-description] {
+      white-space: normal;
+      max-width: 100%;
+      overflow-wrap: break-word;
+    }
+    .gruns-hero-slide--frame-trial [data-hero-description] { line-height: 1.15; }
+  }
+
   /* No badge row on this slide: drop the wrapper so its top margin does not add extra bottom space */
   .gruns-hero-benefits:not(:has(*)) {
     display: none;

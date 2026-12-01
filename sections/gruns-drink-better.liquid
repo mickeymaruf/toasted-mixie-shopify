@@ -17,13 +17,11 @@
   style="background-color: {{ section.settings.background_color }};"
 >
   <div class="pointer-events-none absolute inset-0" aria-hidden="true">
-    {% if section.settings.background_image.src contains 'Frame_2147236096' %}
-      <img src="{{ 'toasted-blood-orange-card.webp' | asset_url }}" width="1600" height="1398" class="absolute size-full object-cover" alt="" loading="lazy" decoding="async">
-    {% elsif section.settings.background_image %}
+    {% if section.settings.background_image %}
       {{
         section.settings.background_image
         | image_url: width: section.settings.background_image.width
-        | image_tag: class: 'absolute size-full object-cover', widths: '800, 1200, 1600', alt: '', loading: 'lazy'
+        | image_tag: class: 'absolute size-full object-cover', widths: '800, 1200, 1600, 2400, 3200, 3740', sizes: '100vw', alt: '', loading: 'lazy'
       }}
     {% else %}
       <img
@@ -89,9 +87,9 @@
         {% endif %}
       </div>
 
-      <div class="flex w-full flex-col items-start gap-[40px] lg:max-w-[560px] lg:flex-1" style="color: {{ section.settings.heading_color }};">
+      <div class="flex w-full flex-col items-center gap-[40px] lg:max-w-[560px] lg:flex-1 lg:items-start" style="color: {{ section.settings.heading_color }};">
         {% if section.settings.heading != blank or section.settings.description != blank %}
-          <div class="flex w-full flex-col items-start gap-5" style="color: {{ section.settings.heading_color }};">
+          <div class="flex w-full flex-col items-center gap-5 text-center lg:items-start lg:text-left" style="color: {{ section.settings.heading_color }};">
             {% if section.settings.heading != blank %}
               <div class="font-[family-name:var(--font-heading--family)] text-[40px] leading-[0.95] font-bold sm:text-[48px] md:text-[60px] lg:text-[72px]">
                 {{ section.settings.heading }}

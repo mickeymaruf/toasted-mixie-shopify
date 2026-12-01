@@ -559,69 +559,69 @@
     "gruns_gallery_RjTymt": {
       "type": "gruns-gallery",
       "blocks": {
-        "gallery_video_7XktF4": {
+        "gallery_video_gXakGr": {
           "type": "gallery-video",
           "name": "t:general.gallery_video",
           "settings": {
             "video": "shopify://files/videos/0819.mov",
-            "thumbnail": "shopify://shop_images/picz_10.png",
+            "thumbnail": "shopify://shop_images/picz_23201cfd-1321-47c2-b526-aa2a671c13e2.png",
             "alt_text": "",
             "placeholder_text": "Video coming soon"
           },
           "blocks": {}
         },
-        "gallery_image_3yY86p": {
+        "gallery_image_iVbVNc": {
           "type": "gallery-image",
           "settings": {
-            "image": "shopify://shop_images/picz_12.png",
+            "image": "shopify://shop_images/picz-1_e1dc142c-abe7-4a63-b933-cce278ad2bd8.png",
             "alt_text": "",
             "placeholder_text": "Image coming soon"
           },
           "blocks": {}
         },
-        "gallery_video_iwihYL": {
-          "type": "gallery-video",
-          "name": "t:general.gallery_video",
-          "settings": {
-            "video": "shopify://files/videos/0819(1)d.mov",
-            "thumbnail": "shopify://shop_images/picz_15.png",
-            "alt_text": "",
-            "placeholder_text": "Video coming soon"
-          },
-          "blocks": {}
-        },
-        "gallery_image_Jga7jL": {
-          "type": "gallery-image",
-          "name": "t:general.gallery_image",
-          "settings": {
-            "image": "shopify://shop_images/picz_22.png",
-            "alt_text": "",
-            "placeholder_text": "Image coming soon"
-          },
-          "blocks": {}
-        },
-        "gallery_video_Rqh6xj": {
+        "gallery_video_FNnfzg": {
           "type": "gallery-video",
           "name": "t:general.gallery_video",
           "settings": {
             "video": "shopify://files/videos/IMG_7803 (1).MOV",
-            "thumbnail": "shopify://shop_images/picz_18.png",
+            "thumbnail": "shopify://shop_images/picz-2_859761b1-a7c3-4248-8414-a3ff9ee422fd.png",
             "alt_text": "",
             "placeholder_text": "Video coming soon"
           },
           "blocks": {}
         },
-        "gallery_image_ccNCAD": {
+        "gallery_image_bGAgEh": {
           "type": "gallery-image",
           "name": "t:general.gallery_image",
           "settings": {
-            "image": "shopify://shop_images/picz_11.png",
+            "image": "shopify://shop_images/picz-3_df90fe3b-bd8a-4f85-8db2-c0e891115a27.png",
             "alt_text": "",
             "placeholder_text": "Image coming soon"
           },
           "blocks": {}
         },
-        "gallery_video_EabBAb": {
+        "gallery_video_nyQwPN": {
+          "type": "gallery-video",
+          "name": "t:general.gallery_video",
+          "settings": {
+            "video": "shopify://files/videos/0819(1)d.mov",
+            "thumbnail": "shopify://shop_images/picz-4_48af9293-2881-49b1-9e83-066d8c2161fd.png",
+            "alt_text": "",
+            "placeholder_text": "Video coming soon"
+          },
+          "blocks": {}
+        },
+        "gallery_image_XrgW9a": {
+          "type": "gallery-image",
+          "name": "t:general.gallery_image",
+          "settings": {
+            "image": "shopify://shop_images/picz-5_f04357cb-9867-4e77-8009-7fce23e41e7b.png",
+            "alt_text": "",
+            "placeholder_text": "Image coming soon"
+          },
+          "blocks": {}
+        },
+        "gallery_video_Jr3RC3": {
           "type": "gallery-video",
           "name": "t:general.gallery_video",
           "settings": {
@@ -632,11 +632,32 @@
           },
           "blocks": {}
         },
-        "gallery_image_ULmT8K": {
+        "gallery_image_NKnwre": {
           "type": "gallery-image",
           "name": "t:general.gallery_image",
           "settings": {
-            "image": "shopify://shop_images/picz_21.png",
+            "image": "shopify://shop_images/picz-7_bde9de10-7b91-431b-9165-12d0744f1780.png",
+            "alt_text": "",
+            "placeholder_text": "Image coming soon"
+          },
+          "blocks": {}
+        },
+        "gallery_video_PkUiVi": {
+          "type": "gallery-video",
+          "name": "t:general.gallery_video",
+          "settings": {
+            "video": "shopify://files/videos/BO REV.mp4",
+            "thumbnail": "shopify://shop_images/picz-8_7358e645-76e7-4311-ace0-9cc9c5ced115.png",
+            "alt_text": "",
+            "placeholder_text": "Video coming soon"
+          },
+          "blocks": {}
+        },
+        "gallery_image_hJxh8W": {
+          "type": "gallery-image",
+          "name": "t:general.gallery_image",
+          "settings": {
+            "image": "shopify://shop_images/picz-9_8bf383f9-cf21-43b9-8574-9d7e5c785c9d.png",
             "alt_text": "",
             "placeholder_text": "Image coming soon"
           },
@@ -644,14 +665,16 @@
         }
       },
       "block_order": [
-        "gallery_video_7XktF4",
-        "gallery_image_3yY86p",
-        "gallery_video_iwihYL",
-        "gallery_image_Jga7jL",
-        "gallery_video_Rqh6xj",
-        "gallery_image_ccNCAD",
-        "gallery_video_EabBAb",
-        "gallery_image_ULmT8K"
+        "gallery_video_gXakGr",
+        "gallery_image_iVbVNc",
+        "gallery_video_FNnfzg",
+        "gallery_image_bGAgEh",
+        "gallery_video_nyQwPN",
+        "gallery_image_XrgW9a",
+        "gallery_video_Jr3RC3",
+        "gallery_image_NKnwre",
+        "gallery_video_PkUiVi",
+        "gallery_image_hJxh8W"
       ],
       "name": "t:general.gruns_gallery",
       "settings": {

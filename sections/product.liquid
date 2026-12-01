@@ -70,8 +70,8 @@
                     {% else %}
                       {{
                         media
-                        | image_url: width: 800
-                        | image_tag: width: 800, height: 1108, class: 'size-full object-cover', alt: media.alt
+                        | image_url: width: 1600
+                        | image_tag: width: 800, height: 1108, widths: '600, 800, 1200, 1600', sizes: '(min-width: 1024px) 585px, 100vw', class: 'size-full object-cover', alt: media.alt
                       }}
                   {% endcase %}
                 </div>
@@ -132,7 +132,7 @@
         {% if template.name == 'index' %}<h2 class="text-[32px] leading-[1.2] font-bold text-[#212323]">{{ product.title }}</h2>{% else %}<h1 class="text-[32px] leading-[1.2] font-bold text-[#212323]">{{ product.title }}</h1>{% endif %}
 
         {% if product.description != blank %}
-          <div class="text-[16px] leading-[1.3] text-[#212323]">{{ product.description }}</div>
+          <div class="product-description text-[16px] leading-[1.5] text-[#212323]">{{ product.description }}</div>
         {% endif %}
       </div>
 
@@ -580,6 +580,10 @@
       max-width: none;
     }
   }
+  .product-main .product-description > * + * { margin-top: 0.75rem; }
+  .product-main .product-description ul, .product-main .product-description ol { padding-left: 1.5rem; margin-top: 0.5rem; }
+  .product-main .product-description ul { list-style-type: disc; }
+  .product-main .product-description ol { list-style-type: decimal; }
   .product-gallery__swiper .swiper-slide {
     box-sizing: border-box;
   }
@@ -612,6 +616,22 @@
 
   [data-buy-button-label] p {
     display: contents;
+  }
+  /* Shared by the homepage product section and each product page. */
+  .product-main .product-description a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+    text-decoration-thickness: 1px;
+    font-weight: 400;
+  }
+  .product-main .product-description a:hover {
+    text-decoration-thickness: 2px;
+  }
+  .product-main .product-description a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+    border-radius: 2px;
   }
 {% endstylesheet %}
 

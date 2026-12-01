@@ -126,7 +126,7 @@
               assign panel_id = 'FooterMenu-' | append: section.id | append: '-' | append: menu_key
             %}
             {% if menu.links.size > 0 %}
-              <div class="footer-accordion relative pt-[15px] pb-[15px] before:absolute before:inset-x-0 before:-top-px before:h-px before:bg-current last:pb-0 xl:flex xl:flex-col xl:items-start xl:gap-[30px] xl:p-0 xl:before:hidden {% if menu_key == 'about' %}xl:items-end xl:text-right{% endif %}">
+              <div class="footer-accordion relative pt-[15px] pb-[15px] before:absolute before:inset-x-0 before:-top-px before:h-px before:bg-current last:pb-0 xl:flex xl:flex-col xl:items-start xl:gap-[30px] xl:p-0 xl:before:hidden {% if menu_key == 'about' %}xl:items-start xl:text-left{% endif %}">
                 <button
                   type="button"
                   class="flex h-6 w-full cursor-pointer items-center justify-between text-left text-[20px] xl:text-[28px] leading-[1.2] font-medium xl:pointer-events-none xl:h-auto xl:cursor-default xl:p-0"
@@ -153,7 +153,7 @@
                 </button>
                 <div id="{{ panel_id }}" class="footer-accordion__panel">
                   <div class="overflow-hidden">
-                    <ul class="flex flex-col items-start gap-[15px] pt-[15px] text-[18px] leading-[1.3] xl:pt-0 xl:pb-0 xl:text-[16px] {% if menu_key == 'about' %}xl:items-end{% endif %}">
+                    <ul class="flex flex-col items-start gap-[15px] pt-[15px] text-[18px] leading-[1.3] xl:pt-0 xl:pb-0 xl:text-[16px] {% if menu_key == 'about' %}xl:items-start{% endif %}">
                       {% for link in menu.links %}
                         <li>
                           <a href="{{ link.url }}" class="inline-flex items-center gap-1 transition-opacity duration-150 hover:opacity-70">

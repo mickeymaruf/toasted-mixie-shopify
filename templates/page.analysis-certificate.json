@@ -128,8 +128,42 @@
     "coa_cards_MRUDHC": {
       "type": "coa-cards",
       "blocks": {
+        "coa_card_WP93X6": {
+          "type": "coa-card",
+          "settings": {
+            "title": "Blood Orange",
+            "manufacturer": "List Distillery",
+            "date": "11/25/26",
+            "batch_number": "BO-111126-LD-02",
+            "best_by_date": "11/11/26",
+            "url": "https://lims.tagleaf.com/coas/rCZ9CbYyxZUhTzNV3n7eqiywYxXCqlJmQYtYFtm6MBlxAr94qw"
+          }
+        },
+        "coa_card_BaRgPN": {
+          "type": "coa-card",
+          "settings": {
+            "title": "Ginger Lime",
+            "manufacturer": "List Distillery",
+            "date": "11/25/26",
+            "batch_number": "GL-111626-LD-02",
+            "best_by_date": "11/11/26",
+            "url": "https://lims.tagleaf.com/coas/PHFzMB2BgR3SvYwfB0cOgqpeLtaDJ8Rm4aY7yMmWREiRJib7Qc"
+          }
+        },
+        "coa_card_kHJyke": {
+          "type": "coa-card",
+          "settings": {
+            "title": "Berry Acai",
+            "manufacturer": "List Distillery",
+            "date": "11/25/26",
+            "batch_number": "BA-111126-LD-02",
+            "best_by_date": "11/11/26",
+            "url": "https://lims.tagleaf.com/coas/kOUTXD7NS8uBcx5bFdMsVmHegdMIvCCSb9T7WP2GUbw81VdY7R"
+          }
+        },
         "coa_card_JQdNpN": {
           "type": "coa-card",
+          "disabled": true,
           "settings": {
             "title": "Ginger Lime",
             "manufacturer": "North Florida Bottling",
@@ -141,6 +175,7 @@
         },
         "coa_card_VBGz4P": {
           "type": "coa-card",
+          "disabled": true,
           "settings": {
             "title": "Blood Orange",
             "manufacturer": "North Florida Bottling Co.",
@@ -200,6 +235,9 @@
         }
       },
       "block_order": [
+        "coa_card_WP93X6",
+        "coa_card_BaRgPN",
+        "coa_card_kHJyke",
         "coa_card_JQdNpN",
         "coa_card_VBGz4P",
         "coa_card_EGYEjU",
