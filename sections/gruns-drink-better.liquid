@@ -18,10 +18,11 @@
 >
   <div class="pointer-events-none absolute inset-0" aria-hidden="true">
     {% if section.settings.background_image %}
-      {{
+      {% assign full_w = section.settings.background_image.width | append: '' %}
+{{
         section.settings.background_image
         | image_url: width: section.settings.background_image.width
-        | image_tag: class: 'absolute size-full object-cover', widths: '800, 1200, 1600, 2400, 3200, 3740', sizes: '100vw', alt: '', loading: 'lazy'
+        | image_tag: widths: full_w, class: 'absolute size-full object-cover', sizes: '100vw', alt: '', loading: 'lazy'
       }}
     {% else %}
       <img
@@ -65,12 +66,12 @@
             });
           </script>
         {% elsif section.settings.image %}
-          {{
+          {% assign full_w = section.settings.image.width | append: '' %}
+{{
             section.settings.image
             | image_url: width: section.settings.image.width
-            | image_tag:
+            | image_tag: widths: full_w,
               class: 'size-full object-contain',
-              widths: '400, 700, 1000, 1200, 1600, 2000, 2400, 3200',
               sizes: '(min-width: 64rem) 46vw, 90vw',
               alt: section.settings.image_alt
             | default: section.settings.image.alt
@@ -120,10 +121,11 @@
           >
             {% if section.settings.bundle_image %}
               <div class="pointer-events-none absolute inset-y-0 right-0 hidden w-[45%] sm:block">
-                {{
+                {% assign full_w = section.settings.bundle_image.width | append: '' %}
+{{
                   section.settings.bundle_image
                   | image_url: width: section.settings.bundle_image.width
-                  | image_tag: class: 'size-full object-cover', widths: '600, 900, 1200, 1600, 2000, 2400', sizes: '(min-width: 64rem) 30vw, 45vw', alt: ''
+                  | image_tag: widths: full_w, class: 'size-full object-cover', sizes: '(min-width: 64rem) 30vw, 45vw', alt: ''
                 }}
               </div>
             {% endif %}

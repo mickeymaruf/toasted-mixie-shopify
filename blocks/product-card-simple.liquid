@@ -19,36 +19,36 @@
   {{ block.shopify_attributes }}
 >
   {% if block.settings.background_image %}
-    {{
+    {% assign full_w = block.settings.background_image.width | append: '' %}
+{{
       block.settings.background_image
       | image_url: width: block.settings.background_image.width
-      | image_tag:
+      | image_tag: widths: full_w,
         class: 'product-card-simple__background pointer-events-none absolute inset-0 size-full object-cover',
         loading: 'lazy',
-        widths: '600, 900, 1200, 2000, 2400, 3200, 4000, 5000',
         alt: ''
     }}
   {% endif %}
 
   <div class="product-card-simple__media relative z-[1] aspect-square w-[46%] shrink-0 self-start sm:aspect-[380/265] sm:w-full sm:self-auto">
     {% if block.settings.image %}
-      {{
+      {% assign full_w = block.settings.image.width | append: '' %}
+{{
         block.settings.image
         | image_url: width: block.settings.image.width
-        | image_tag:
+        | image_tag: widths: full_w,
           class: 'product-card-simple__fruit absolute h-auto -translate-x-1/2 -translate-y-1/2 transition-transform duration-500 ease group-hover:scale-[1.05]',
           loading: 'lazy',
-          widths: '400, 600, 800, 1200, 1600, 2000, 2400, 3200, 4000, 5000',
           alt: block.settings.alt_text | default: block.settings.image.alt
       }}
     {% elsif block.settings.product.featured_image %}
-      {{
+      {% assign full_w = block.settings.product.featured_image.width | append: '' %}
+{{
         block.settings.product.featured_image
         | image_url: width: block.settings.product.featured_image.width
-        | image_tag:
+        | image_tag: widths: full_w,
           class: 'product-card-simple__fruit absolute h-auto -translate-x-1/2 -translate-y-1/2 transition-transform duration-500 ease group-hover:scale-[1.05]',
           loading: 'lazy',
-          widths: '400, 600, 800, 1200, 1600, 2000, 2400, 3200, 4000, 5000',
           alt: block.settings.product.featured_image.alt
       }}
     {% endif %}

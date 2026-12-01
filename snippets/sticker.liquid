@@ -39,6 +39,7 @@
   assign position_mobile = position_mobile | default: 'top_left'
   assign any_image = image | default: image_mobile
   assign source_width = source_width | default: any_image.width
+  assign source_width_str = source_width | append: ''
 %}
 
 {% if any_image %}
@@ -57,20 +58,20 @@
       {{
         image
         | image_url: width: source_width
-        | image_tag: width: null, height: null, class: 'sticker__image', loading: 'lazy', alt: ''
+        | image_tag: widths: source_width_str, width: null, height: null, class: 'sticker__image', loading: 'lazy', alt: ''
       }}
     {% else %}
       {% if image %}
         {{
           image
           | image_url: width: source_width
-          | image_tag: width: null, height: null, class: 'sticker__image sticker__image--desktop', loading: 'lazy', alt: ''
+          | image_tag: widths: source_width_str, width: null, height: null, class: 'sticker__image sticker__image--desktop', loading: 'lazy', alt: ''
         }}
       {% endif %}
       {{
         image_mobile
         | image_url: width: source_width
-        | image_tag: width: null, height: null, class: 'sticker__image sticker__image--mobile', loading: 'lazy', alt: ''
+        | image_tag: widths: source_width_str, width: null, height: null, class: 'sticker__image sticker__image--mobile', loading: 'lazy', alt: ''
       }}
     {% endif %}
   </div>

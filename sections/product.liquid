@@ -68,10 +68,11 @@
                     {% when 'model' %}
                       {{ media | media_tag: image_size: '800x', class: 'size-full object-cover' }}
                     {% else %}
-                      {{
+                      {% assign full_w = media.preview_image.width | append: '' %}
+{{
                         media
                         | image_url: width: media.preview_image.width
-                        | image_tag: width: 800, height: 1108, widths: '600, 800, 1200, 1600, 2000, 2400, 3200, 4000, 5000', sizes: '(min-width: 1024px) 585px, 100vw', class: 'size-full object-cover', alt: media.alt
+                        | image_tag: widths: full_w, width: 800, height: 1108, sizes: '(min-width: 1024px) 585px, 100vw', class: 'size-full object-cover', alt: media.alt
                       }}
                   {% endcase %}
                 </div>
@@ -297,10 +298,11 @@
               >
                 {% if section.settings.subscribe_card_background_image %}
                   <div class="pointer-events-none absolute inset-0" aria-hidden="true">
-                    {{
+                    {% assign full_w = section.settings.subscribe_card_background_image.width | append: '' %}
+{{
                       section.settings.subscribe_card_background_image
                       | image_url: width: section.settings.subscribe_card_background_image.width
-                      | image_tag: class: 'absolute size-full object-cover object-bottom', widths: '400, 600, 900, 2000, 2400, 3200, 4000, 5000', alt: ''
+                      | image_tag: widths: full_w, class: 'absolute size-full object-cover object-bottom', alt: ''
                     }}
                   </div>
                 {% endif %}
