@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="{{ request.locale.iso_code }}" class="scroll-smooth">
   <head>
@@ -22,8 +23,11 @@
     <style>{{ 'critical.css' | inline_asset_content }}</style>
 
     {% # Load the Tailwind CSS build %}
+    {{ 'toasted-scroll.css' | asset_url | stylesheet_tag }}
+      <script src="{{ 'toasted-scroll.js' | asset_url }}" defer></script>
     {{ 'tailwind.css' | asset_url | stylesheet_tag }}
-
+    {{ 'toasted-scroll.css' | asset_url | stylesheet_tag }}
+      <script src="{{ 'toasted-scroll.js' | asset_url }}" defer></script>
     {% # Swiper carousel vendor library, shared by any section/snippet that renders a carousel %}
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     {{ 'https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css' | stylesheet_tag }}

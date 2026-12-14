@@ -1,3 +1,4 @@
+{{ "toasted-figma-mobile-cards.css" | asset_url | stylesheet_tag }}
 {% comment %}
   Renders an editable heading followed by a responsive grid of simple
   product-card-simple blocks — each with a single product image, title,
@@ -23,13 +24,106 @@
     {% endif %}
 
     {% if section.blocks.size > 0 %}
-      <div class="flex w-full flex-wrap items-start justify-center gap-[30px] [&>*]:w-full sm:[&>*]:w-[calc((100%_-_30px)_/_2)] md:[&>*]:w-[calc((100%_-_60px)_/_3)]">
+      <div class="flex w-full flex-wrap items-start justify-center gap-[10px] sm:gap-[30px] [&>*]:w-full sm:[&>*]:w-[calc((100%_-_30px)_/_2)] md:[&>*]:w-[calc((100%_-_60px)_/_3)]">
         {% content_for 'blocks' %}
       </div>
     {% endif %}
   </div>
 </section>
+<script>
+(() => {
+  if (window.toastedInlineStickers) return;
+  window.toastedInlineStickers = true;
 
+  const mobile = matchMedia('(max-width: 639px)');
+  const selector = '.gruns-product-list-simple img:is(.product-card-simple__badge, .product-card-simple__flavor)';
+  const names = /\/(?:Group_113_2|Group_112_1|Group_110_1|flavour|flavor|Group_159)\.svg$/;
+  const namespace = 'http://www.w3.org/2000/svg';
+  const allowed = new Set(
+    'svg g defs path rect mask filter feFlood feColorMatrix feOffset feGaussianBlur feBlend'.split(' ')
+  );
+  let sequence = 0;
+
+  async function inline(img) {
+    if (img.dataset.inlineSticker) return;
+
+    const url = new URL(img.currentSrc || img.src, location.href);
+    if (
+      url.origin !== location.origin ||
+      !url.pathname.startsWith('/cdn/shop/files/') ||
+      !names.test(url.pathname)
+    ) return;
+
+    img.dataset.inlineSticker = 'loading';
+
+    try {
+      const response = await fetch(url, { credentials: 'omit', redirect: 'error' });
+      if (!response.ok) throw new Error('Sticker response failed');
+
+      const svg = new DOMParser()
+        .parseFromString(await response.text(), 'image/svg+xml').documentElement;
+      if (svg.localName !== 'svg' || svg.namespaceURI !== namespace) {
+        throw new Error('Invalid sticker');
+      }
+
+      const prefix = 'toasted-inline-' + (++sequence) + '-';
+      for (const element of [svg, ...svg.querySelectorAll('*')]) {
+        if (!allowed.has(element.localName) || element.namespaceURI !== namespace) {
+          throw new Error('Unexpected SVG element');
+        }
+        for (const { name, value } of [...element.attributes]) {
+          if (/^on|href$|^style$/i.test(name)) throw new Error('Unexpected SVG attribute');
+          if (name === 'id') element.setAttribute(name, prefix + value);
+          if (/url\(/i.test(value)) {
+            if (!/^url\(#[\w-]+\)$/.test(value)) throw new Error('Unexpected SVG reference');
+            element.setAttribute(name, value.replace('#', '#' + prefix));
+          }
+        }
+      }
+
+      const group = svg.querySelector('g[filter]');
+      const defs = svg.querySelector('defs');
+      const finalBlend = defs?.querySelector('filter > feBlend:last-child');
+
+      if (group && defs && finalBlend?.getAttribute('in') === 'SourceGraphic') {
+        const shadow = group.getAttribute('filter');
+        finalBlend.remove();
+        group.removeAttribute('filter');
+        group.id = prefix + 'art';
+        defs.append(group);
+
+        for (const filter of [shadow, null]) {
+          const layer = svg.ownerDocument.createElementNS(namespace, 'use');
+          layer.setAttribute('href', '#' + group.id);
+          if (filter) layer.setAttribute('filter', filter);
+          svg.append(layer);
+        }
+      }
+
+      svg.setAttribute('class', img.className + ' sm:hidden');
+      svg.setAttribute('style', img.getAttribute('style') || '');
+      svg.setAttribute('aria-hidden', 'true');
+      svg.setAttribute('focusable', 'false');
+      img.before(svg);
+      img.classList.add('max-sm:hidden');
+      img.dataset.inlineSticker = 'ready';
+    } catch {
+      delete img.dataset.inlineSticker;
+    }
+  }
+
+  function update() {
+    if (mobile.matches) document.querySelectorAll(selector).forEach(inline);
+  }
+
+  update();
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', update, { once: true });
+  }
+  mobile.addEventListener('change', update);
+  document.addEventListener('shopify:section:load', update);
+})();
+</script>
 {% schema %}
 {
   "name": "t:general.product_list_simple",

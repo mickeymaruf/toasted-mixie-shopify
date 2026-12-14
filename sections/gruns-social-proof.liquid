@@ -72,7 +72,7 @@
 
       {% if section.settings.heading != blank %}
         <div
-          class="font-[family-name:var(--font-heading--family)] text-[40px] leading-[0.95] font-bold sm:text-[48px] md:text-[60px] lg:text-[70px] xl:text-[72px] xl:tracking-[-2.16px] {% if section.settings.heading_mobile != blank %}hidden sm:block{% endif %}"
+          class="font-[family-name:var(--font-heading--family)] text-[40px] leading-[0.95] font-bold sm:text-[48px] md:text-[60px] lg:text-[70px] xl:text-[72px] {% if section.settings.heading_mobile != blank %}hidden sm:block{% endif %}"
         >
           {{ section.settings.heading }}
         </div>

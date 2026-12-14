@@ -137,7 +137,7 @@
               data-bundle-add-to-cart
               disabled
             >
-              <span data-bundle-add-to-cart-label>{{ section.settings.add_to_cart_label }}</span>
+              <span class="font-medium" data-bundle-add-to-cart-label>{{ section.settings.add_to_cart_label }}</span>
               <span class="hidden" data-bundle-add-to-cart-loader aria-hidden="true">
                 <span class="inline-block size-5 animate-spin rounded-full border-2 border-current border-t-transparent"></span>
               </span>
@@ -154,6 +154,19 @@
 </section>
 
 {% stylesheet %}
+.bundle-builder [data-bundle-form] label {
+  cursor: pointer;
+}
+
+.bundle-builder [data-bundle-purchase-type] + span {
+  opacity: 0 !important;
+  pointer-events: none;
+}
+
+.bundle-builder [data-bundle-purchase-type]:checked + span {
+  opacity: 1 !important;
+  background-color: #212323 !important;
+}
   .bundle-builder [data-bundle-track]::-webkit-scrollbar {
     height: 16px;
   }

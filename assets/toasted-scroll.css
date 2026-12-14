@@ -1,0 +1,96 @@
+
+/* Toasted — Scroll Motion */
+
+:root {
+  --toasted-motion-heading: 24px;
+  --toasted-motion-heading-scale: 0.94;
+  --toasted-motion-copy: 24px;
+  --toasted-motion-card: 65px;
+  --toasted-motion-product: 38px;
+  --toasted-motion-badge: 48px;
+  --toasted-motion-quality: 65px;
+  --toasted-motion-art: 45px;
+  --toasted-motion-stagger: 0.14;
+  --toasted-motion-quality-stagger: 0.40;
+  --toasted-motion-image-scale: 0.97;
+  --toasted-motion-left: 35px;
+  --toasted-motion-right: 50px;
+  --toasted-motion-banner: 22px;
+  --toasted-motion-gallery: 38px;
+}
+
+/* Desktop — layered parallax */
+
+@media (min-width: 1024px)
+  and (prefers-reduced-motion: no-preference) {
+
+  .toasted-layer-motion {
+    translate: 0 var(--toasted-layer-y, 0px);
+    scale: var(--toasted-layer-scale, 1);
+    transform-origin: center center;
+  }
+
+  .toasted-layer-product {
+    translate: 0 var(--toasted-product-y, 0px);
+  }
+
+  .toasted-layer-motion:focus-within,
+  .toasted-layer-motion:focus-within
+  .toasted-layer-product {
+    translate: none;
+    scale: none;
+  }
+
+}
+
+/* Mobile — lightweight entrance motion */
+
+@media (max-width: 1023px)
+  and (prefers-reduced-motion: no-preference) {
+
+  .toasted-mobile-enter {
+    animation-name: toasted-mobile-entrance;
+    animation-duration: 420ms;
+    animation-timing-function:
+      cubic-bezier(0.22, 1, 0.36, 1);
+    animation-fill-mode: both;
+    animation-delay:
+      var(--toasted-mobile-delay, 0ms);
+    transform-origin: center center;
+  }
+
+  @keyframes toasted-mobile-entrance {
+
+    from {
+      translate: 0 var(--toasted-mobile-y, 10px);
+      scale: var(--toasted-mobile-scale, 1);
+    }
+
+    to {
+      translate: 0 0;
+      scale: 1;
+    }
+
+  }
+
+  .toasted-mobile-enter:focus-within {
+    animation: none;
+    translate: none;
+    scale: none;
+  }
+
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .toasted-layer-motion,
+  .toasted-layer-product,
+  .toasted-mobile-enter {
+    animation: none;
+    translate: none;
+    scale: none;
+  }
+
+}

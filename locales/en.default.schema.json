@@ -194,6 +194,7 @@
     "background_image_focus_y": "Background image vertical focus",
     "background_image_focus_y_info": "0% shows the top of the image, 100% the bottom. Matters when the hero is wider than the image, which crops the top or bottom.",
     "background_image_mobile": "Background image (mobile)",
+    "product_card_mobile_background_image": "Mobile background image",
     "background_image_mobile_info": "Optional. If left blank, the background image above is used on mobile.",
     "show_background_image": "Show background image",
     "show_gradient_overlay": "Show gradient overlay",

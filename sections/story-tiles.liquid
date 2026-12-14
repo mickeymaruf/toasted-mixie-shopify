@@ -190,7 +190,44 @@
     }
   }
 {% endstylesheet %}
+{% if page.handle == 'about-us' %}
+  <script>
+    (() => {
+      const section = document.currentScript.closest('.shopify-section');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+      if (!section || reducedMotion.matches || !('IntersectionObserver' in window) || !Element.prototype.animate) return;
+
+      const stickers = Array.from(section.querySelectorAll('.sticker'));
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(({ target, isIntersecting }) => {
+          if (!isIntersecting) return;
+          observer.unobserve(target);
+          if (reducedMotion.matches) return;
+
+          const index = stickers.indexOf(target);
+
+          target.querySelectorAll('.sticker__image').forEach(image => {
+            image.animate(
+              [
+                { transform: 'translateY(0)', easing: 'ease-in-out' },
+                { transform: 'translateY(calc(-5px - 5%))', easing: 'ease-in-out' },
+                { transform: 'translateY(0)' }
+              ],
+              {
+                delay: (index % 4) * 140,
+                duration: 3000 + (index % 3) * 400,
+                iterations: Infinity
+              }
+            );
+          });
+        });
+      }, { threshold: 0.35 });
+
+      stickers.forEach(sticker => observer.observe(sticker));
+    })();
+  </script>
+{% endif %}
 {% schema %}
 {
   "name": "t:general.story_tiles",

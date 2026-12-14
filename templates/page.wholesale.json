@@ -21,9 +21,9 @@
         "heading": "<p>Bring Toasted to your venue.</p>",
         "heading_mobile": "",
         "subheading": "<p>A premium functional relaxation beverage made for social moments.</p>",
-        "subheading_mobile": "",
+        "subheading_mobile": "<p>A premium functional relaxation beverage</p><p>made for social moments.</p>",
         "heading_color": "#f6f1ec",
-        "background_image": "shopify://shop_images/Frame_2147230793_308b6830-d06f-4584-9eb7-9559bbea4dc7.png",
+        "background_image": "shopify://shop_images/Frame_2147230792_f8d88887-c1b6-469a-898d-03740479fa9f.png",
         "show_gradient_overlay": false,
         "background_color": "#f6f1ec"
       }

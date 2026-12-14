@@ -59,6 +59,7 @@
       {% endif %}
     </a>
 
+    
     <div class="navbar__actions">
       {% if section.settings.show_right_side_button %}
         <a
@@ -70,7 +71,7 @@
             --right-button-text: {{ section.settings.right_side_button_text_color }};
           "
         >
-          {{- section.settings.right_side_button_text -}}
+          <span>{{- section.settings.right_side_button_text -}}</span>
         </a>
       {% endif %}
 
@@ -84,6 +85,7 @@
           {{ 'icon-search.svg' | inline_asset_content }}
         </button>
       {% endif %}
+      
 
       <button
         type="button"

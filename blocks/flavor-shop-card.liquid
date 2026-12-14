@@ -36,13 +36,12 @@
   style="background-color: {{ block.settings.card_background }}; border-color: {{ block.settings.border_color }};"
   {{ block.shopify_attributes }}
 >
-  <div class="h-[72px] w-auto shrink-0 sm:h-[140px] md:h-[100px] xl:h-[130px]">
+  <div class="flavor-shop-card__image w-auto shrink-0">
     {% if block.settings.card_image %}
-      {% assign full_w = block.settings.card_image.width | append: '' %}
-{{
+      {{
         block.settings.card_image
-        | image_url: width: block.settings.card_image.width
-        | image_tag: widths: full_w, width: 320, height: 189, class: 'h-full w-auto object-contain object-bottom', alt: flavor_name_plain
+        | image_url: width: 320
+        | image_tag: width: 320, height: 189, class: 'h-full w-auto object-contain object-bottom', alt: flavor_name_plain
       }}
     {% else %}
       <img
@@ -142,6 +141,27 @@
       font-size: 1.5rem;
     }
   }
+  .flavor-shop-card__image {
+  height: 92px;
+}
+
+@media (min-width: 40rem) {
+  .flavor-shop-card__image {
+    height: 151px;
+  }
+}
+
+@media (min-width: 48rem) {
+  .flavor-shop-card__image {
+    height: 108px;
+  }
+}
+
+@media (min-width: 80rem) {
+  .flavor-shop-card__image {
+    height: 140px;
+  }
+}
 {% endstylesheet %}
 
 {% schema %}

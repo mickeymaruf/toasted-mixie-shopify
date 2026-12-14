@@ -186,27 +186,6 @@
     "gruns_product_list_simple_xRbGxz": {
       "type": "gruns-product-list-simple",
       "blocks": {
-        "product_card_simple_zziMUU": {
-          "type": "product-card-simple",
-          "settings": {
-            "product": "ginger-lime",
-            "image": "shopify://shop_images/Ginger-Lime-Fruit-_3.png",
-            "alt_text": "",
-            "background_color": "#f0f0f0",
-            "background_image": "shopify://shop_images/front_2.svg",
-            "flavor_sticker": "shopify://shop_images/Group_159.svg",
-            "flavor_sticker_mobile": "shopify://shop_images/Group_159.png",
-            "badge_sticker": "shopify://shop_images/Group_110_1.svg",
-            "badge_sticker_mobile": "shopify://shop_images/Group_110.png",
-            "title": "Ginger Lime",
-            "description": "Real ginger with a little heat, cooled by\nfresh lime. Zesty, clean and easy to sip.",
-            "text_color": "#f6f1ec",
-            "button_label": "Add to Cart",
-            "button_background_color": "#f6f1ec",
-            "button_text_color": "#212323"
-          },
-          "blocks": {}
-        },
         "product_card_simple_hrhbQr": {
           "type": "product-card-simple",
           "settings": {
@@ -215,10 +194,11 @@
             "alt_text": "",
             "background_color": "#f0f0f0",
             "background_image": "shopify://shop_images/front_1.svg",
+            "background_image_mobile": "shopify://shop_images/Frame_2147236307_637fe9ca-eb70-4f3f-949b-456b02712d4f.svg",
             "flavor_sticker": "shopify://shop_images/flavour.svg",
-            "flavor_sticker_mobile": "shopify://shop_images/flavour.png",
+            "flavor_sticker_mobile": "shopify://shop_images/flavour_8f6dfa59-bc11-40d3-830f-45e5190ff08f.png",
             "badge_sticker": "shopify://shop_images/Group_113_2.svg",
-            "badge_sticker_mobile": "shopify://shop_images/Group_113.png",
+            "badge_sticker_mobile": "shopify://shop_images/Group_113_c75cddb4-ca6d-48ba-b23f-8b7b4112b695.png",
             "title": "Blood Orange",
             "description": "Refreshing, juicy and a little tart.\nBright citrus that tastes like golden hour.",
             "text_color": "#f6f1ec",
@@ -236,10 +216,35 @@
             "alt_text": "",
             "background_color": "#f0f0f0",
             "background_image": "shopify://shop_images/front_3.svg",
+            "background_image_mobile": "shopify://shop_images/Frame_2147236308_acecb7b3-d817-4a44-89f5-6381b60848b0.svg",
             "flavor_sticker": "shopify://shop_images/flavor.svg",
+            "flavor_sticker_mobile": "shopify://shop_images/flavor_07312503-a74d-4472-b306-25bf94ae8007.png",
             "badge_sticker": "shopify://shop_images/Group_112_1.svg",
+            "badge_sticker_mobile": "shopify://shop_images/Group_112_7259e8f2-7812-4173-a1db-f12d90b82ab5.png",
             "title": "Berry Acai",
             "description": "Deep berry profile with a hint of acai.\nLightly sweet, smooth with an easy finish.",
+            "text_color": "#f6f1ec",
+            "button_label": "Add to Cart",
+            "button_background_color": "#f6f1ec",
+            "button_text_color": "#212323"
+          },
+          "blocks": {}
+        },
+        "product_card_simple_zziMUU": {
+          "type": "product-card-simple",
+          "settings": {
+            "product": "ginger-lime",
+            "image": "shopify://shop_images/Ginger-Lime-Fruit-_3.png",
+            "alt_text": "",
+            "background_color": "#f0f0f0",
+            "background_image": "shopify://shop_images/front_2.svg",
+            "background_image_mobile": "shopify://shop_images/Frame_2147236309_3a85987a-251e-4799-98d1-527e3cdd858b.svg",
+            "flavor_sticker": "shopify://shop_images/Group_159.svg",
+            "flavor_sticker_mobile": "shopify://shop_images/Group_159_38faf4f7-dd04-473a-84be-41fedcc99b3a.png",
+            "badge_sticker": "shopify://shop_images/Group_110_1.svg",
+            "badge_sticker_mobile": "shopify://shop_images/Group_110_e9b5ba66-9fa5-4133-8985-56f243d0c3f7.png",
+            "title": "Ginger Lime",
+            "description": "Real ginger with a little heat, cooled by\nfresh lime. Zesty, clean and easy to sip.",
             "text_color": "#f6f1ec",
             "button_label": "Add to Cart",
             "button_background_color": "#f6f1ec",
@@ -249,149 +254,15 @@
         }
       },
       "block_order": [
-        "product_card_simple_zziMUU",
         "product_card_simple_hrhbQr",
-        "product_card_simple_cdWAHn"
+        "product_card_simple_cdWAHn",
+        "product_card_simple_zziMUU"
       ],
       "name": "t:general.product_list_simple",
       "settings": {
         "heading": "Real Fruit Juice. Really Good Flavor.",
         "background_color": "#f6f1ec",
         "heading_color": "#212323"
-      }
-    },
-    "gruns_gallery_hJaXd3": {
-      "type": "gruns-gallery",
-      "blocks": {
-        "gallery_video_gXakGr": {
-          "type": "gallery-video",
-          "name": "t:general.gallery_video",
-          "settings": {
-            "video": "shopify://files/videos/0819.mov",
-            "thumbnail": "shopify://shop_images/picz_23201cfd-1321-47c2-b526-aa2a671c13e2.png",
-            "alt_text": "",
-            "placeholder_text": "Video coming soon"
-          },
-          "blocks": {}
-        },
-        "gallery_image_iVbVNc": {
-          "type": "gallery-image",
-          "settings": {
-            "image": "shopify://shop_images/picz-1_e1dc142c-abe7-4a63-b933-cce278ad2bd8.png",
-            "alt_text": "",
-            "placeholder_text": "Image coming soon"
-          },
-          "blocks": {}
-        },
-        "gallery_video_FNnfzg": {
-          "type": "gallery-video",
-          "name": "t:general.gallery_video",
-          "settings": {
-            "video": "shopify://files/videos/IMG_7803 (1).MOV",
-            "thumbnail": "shopify://shop_images/picz-2_859761b1-a7c3-4248-8414-a3ff9ee422fd.png",
-            "alt_text": "",
-            "placeholder_text": "Video coming soon"
-          },
-          "blocks": {}
-        },
-        "gallery_image_bGAgEh": {
-          "type": "gallery-image",
-          "name": "t:general.gallery_image",
-          "settings": {
-            "image": "shopify://shop_images/picz-3_df90fe3b-bd8a-4f85-8db2-c0e891115a27.png",
-            "alt_text": "",
-            "placeholder_text": "Image coming soon"
-          },
-          "blocks": {}
-        },
-        "gallery_video_nyQwPN": {
-          "type": "gallery-video",
-          "name": "t:general.gallery_video",
-          "settings": {
-            "video": "shopify://files/videos/0819(1)d.mov",
-            "thumbnail": "shopify://shop_images/picz-4_48af9293-2881-49b1-9e83-066d8c2161fd.png",
-            "alt_text": "",
-            "placeholder_text": "Video coming soon"
-          },
-          "blocks": {}
-        },
-        "gallery_image_XrgW9a": {
-          "type": "gallery-image",
-          "name": "t:general.gallery_image",
-          "settings": {
-            "image": "shopify://shop_images/picz-5_f04357cb-9867-4e77-8009-7fce23e41e7b.png",
-            "alt_text": "",
-            "placeholder_text": "Image coming soon"
-          },
-          "blocks": {}
-        },
-        "gallery_video_Jr3RC3": {
-          "type": "gallery-video",
-          "name": "t:general.gallery_video",
-          "settings": {
-            "video": "shopify://files/videos/0819 (1).mov",
-            "thumbnail": "shopify://shop_images/picz_19.png",
-            "alt_text": "",
-            "placeholder_text": "Video coming soon"
-          },
-          "blocks": {}
-        },
-        "gallery_image_NKnwre": {
-          "type": "gallery-image",
-          "name": "t:general.gallery_image",
-          "settings": {
-            "image": "shopify://shop_images/picz-7_bde9de10-7b91-431b-9165-12d0744f1780.png",
-            "alt_text": "",
-            "placeholder_text": "Image coming soon"
-          },
-          "blocks": {}
-        },
-        "gallery_video_PkUiVi": {
-          "type": "gallery-video",
-          "name": "t:general.gallery_video",
-          "settings": {
-            "video": "shopify://files/videos/BO REV.mp4",
-            "thumbnail": "shopify://shop_images/picz-8_7358e645-76e7-4311-ace0-9cc9c5ced115.png",
-            "alt_text": "",
-            "placeholder_text": "Video coming soon"
-          },
-          "blocks": {}
-        },
-        "gallery_image_hJxh8W": {
-          "type": "gallery-image",
-          "name": "t:general.gallery_image",
-          "settings": {
-            "image": "shopify://shop_images/picz-9_8bf383f9-cf21-43b9-8574-9d7e5c785c9d.png",
-            "alt_text": "",
-            "placeholder_text": "Image coming soon"
-          },
-          "blocks": {}
-        }
-      },
-      "block_order": [
-        "gallery_video_gXakGr",
-        "gallery_image_iVbVNc",
-        "gallery_video_FNnfzg",
-        "gallery_image_bGAgEh",
-        "gallery_video_nyQwPN",
-        "gallery_image_XrgW9a",
-        "gallery_video_Jr3RC3",
-        "gallery_image_NKnwre",
-        "gallery_video_PkUiVi",
-        "gallery_image_hJxh8W"
-      ],
-      "name": "t:general.gruns_gallery",
-      "settings": {
-        "heading": "<p>The People Love Toasted!</p>",
-        "heading_mobile": "",
-        "enable_slide_border": true,
-        "enable_autoplay": false,
-        "show_navigation": true,
-        "background_color": "#f6f1ec",
-        "heading_color": "#212323",
-        "social_icon_1_link": "",
-        "social_icon_2_link": "",
-        "social_icon_3_link": ""
       }
     },
     "ingredient_highlights_rqAjmH": {
@@ -430,7 +301,7 @@
               "type": "feature-highlight",
               "settings": {
                 "title": "Real Fruit Juice",
-                "icon": "shopify://shop_images/Group_91.svg"
+                "icon": "shopify://shop_images/Group_91_deb053a9-e6c4-448c-aba2-4abe4a060864.svg"
               },
               "blocks": {}
             }
@@ -475,7 +346,7 @@
               "type": "feature-highlight",
               "settings": {
                 "title": "21+ Only",
-                "icon": "shopify://shop_images/Group_92.svg"
+                "icon": "shopify://shop_images/Group_92_ad3a9599-a04f-497e-98a5-500fc205aec3.svg"
               },
               "blocks": {}
             }
@@ -495,6 +366,214 @@
         "mobile_description": "",
         "center_image": "shopify://shop_images/Group_107.png",
         "center_image_alt": ""
+      }
+    },
+    "gruns_product_list_flavors_HMA": {
+      "type": "gruns-product-list",
+      "blocks": {
+        "product_card_kPnEQx": {
+          "type": "product-card",
+          "settings": {
+            "product": "blood-orange",
+            "background_image": "shopify://shop_images/Frame_2147236000.svg",
+            "image": "shopify://shop_images/Group_8_1.png",
+            "use_lottie_animation": false,
+            "flavor_name": "Blood Orange",
+            "flavor_name_color": "#b70141",
+            "description": "Bright. Smooth. Golden-hour ready.",
+            "price_text": "As low as $4.00 per can",
+            "button_label": "Add To Cart",
+            "button_background_color": "#212323",
+            "button_text_color": "#f6f1ec",
+            "show_learn_more": true,
+            "learn_more_label": ""
+          },
+          "blocks": {}
+        },
+        "product_card_CEY8Xa": {
+          "type": "product-card",
+          "settings": {
+            "product": "berry-acai",
+            "background_image": "shopify://shop_images/Frame_2147236002.svg",
+            "image": "shopify://shop_images/Group_5.png",
+            "use_lottie_animation": false,
+            "flavor_name": "Berry Acai",
+            "flavor_name_color": "#5e1a79",
+            "description": "Deep. Juicy. Easy to enjoy.",
+            "price_text": "As low as $4.00 per can",
+            "button_label": "Add To Cart",
+            "button_background_color": "#212323",
+            "button_text_color": "#f6f1ec",
+            "show_learn_more": true,
+            "learn_more_label": ""
+          },
+          "blocks": {}
+        },
+        "product_card_PVhUHH": {
+          "type": "product-card",
+          "settings": {
+            "product": "ginger-lime",
+            "background_image": "shopify://shop_images/Frame_2147236003.svg",
+            "image": "shopify://shop_images/Group_7_1.png",
+            "use_lottie_animation": false,
+            "flavor_name": "Ginger Lime",
+            "flavor_name_color": "#215332",
+            "description": "Crisp. Lively. Clean finish.",
+            "price_text": "As low as $4.00 per can",
+            "button_label": "Add To Cart",
+            "button_background_color": "#212323",
+            "button_text_color": "#f6f1ec",
+            "show_learn_more": true,
+            "learn_more_label": ""
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "product_card_kPnEQx",
+        "product_card_CEY8Xa",
+        "product_card_PVhUHH"
+      ],
+      "name": "t:general.product_list",
+      "settings": {
+        "overlap_previous_section": false,
+        "heading": "Choose Your Flavor",
+        "background_color": "#9ab2d5",
+        "heading_color": "#212323"
+      }
+    },
+    "gruns_gallery_hJaXd3": {
+      "type": "gruns-gallery",
+      "blocks": {
+        "gallery_video_gXakGr": {
+          "type": "gallery-video",
+          "name": "t:general.gallery_video",
+          "settings": {
+            "video": "shopify://files/videos/0819.mov",
+            "thumbnail": "shopify://shop_images/picz_edf0577b-0916-40c4-ba9f-02ad9ac5fa17.png",
+            "alt_text": "",
+            "placeholder_text": "Video coming soon"
+          },
+          "blocks": {}
+        },
+        "gallery_image_iVbVNc": {
+          "type": "gallery-image",
+          "settings": {
+            "image": "shopify://shop_images/picz_7f062ec9-71c2-4c83-8c9d-07f3fa541cc0.svg",
+            "alt_text": "",
+            "placeholder_text": "Image coming soon"
+          },
+          "blocks": {}
+        },
+        "gallery_video_FNnfzg": {
+          "type": "gallery-video",
+          "name": "t:general.gallery_video",
+          "settings": {
+            "video": "shopify://files/videos/IMG_7803 (1).MOV",
+            "thumbnail": "shopify://shop_images/picz-1_739378a8-4591-4d09-ae27-601b36f7c6ae.png",
+            "alt_text": "",
+            "placeholder_text": "Video coming soon"
+          },
+          "blocks": {}
+        },
+        "gallery_image_bGAgEh": {
+          "type": "gallery-image",
+          "name": "t:general.gallery_image",
+          "settings": {
+            "image": "shopify://shop_images/picz-1_6d054488-781c-4dca-92f0-c3854cc88638.svg",
+            "alt_text": "",
+            "placeholder_text": "Image coming soon"
+          },
+          "blocks": {}
+        },
+        "gallery_video_nyQwPN": {
+          "type": "gallery-video",
+          "name": "t:general.gallery_video",
+          "settings": {
+            "video": "shopify://files/videos/0819(1)d.mov",
+            "thumbnail": "shopify://shop_images/picz-2_19109318-32ee-4ead-8192-fa4d022627f2.png",
+            "alt_text": "",
+            "placeholder_text": "Video coming soon"
+          },
+          "blocks": {}
+        },
+        "gallery_image_XrgW9a": {
+          "type": "gallery-image",
+          "name": "t:general.gallery_image",
+          "settings": {
+            "image": "shopify://shop_images/picz-2_eef24cc1-971a-44d3-834c-5173f9d6898a.svg",
+            "alt_text": "",
+            "placeholder_text": "Image coming soon"
+          },
+          "blocks": {}
+        },
+        "gallery_video_Jr3RC3": {
+          "type": "gallery-video",
+          "name": "t:general.gallery_video",
+          "settings": {
+            "video": "shopify://files/videos/0819 (1).mov",
+            "thumbnail": "shopify://shop_images/picz_19.png",
+            "alt_text": "",
+            "placeholder_text": "Video coming soon"
+          },
+          "blocks": {}
+        },
+        "gallery_image_NKnwre": {
+          "type": "gallery-image",
+          "name": "t:general.gallery_image",
+          "settings": {
+            "image": "shopify://shop_images/picz-3_eb56ed94-6d7d-4bfd-b1aa-8e64b1ec5d41.svg",
+            "alt_text": "",
+            "placeholder_text": "Image coming soon"
+          },
+          "blocks": {}
+        },
+        "gallery_video_PkUiVi": {
+          "type": "gallery-video",
+          "name": "t:general.gallery_video",
+          "settings": {
+            "video": "shopify://files/videos/BO REV.mp4",
+            "thumbnail": "shopify://shop_images/picz-4_ef0d8c29-f6d9-4a2c-8202-39077c7bba05.png",
+            "alt_text": "",
+            "placeholder_text": "Video coming soon"
+          },
+          "blocks": {}
+        },
+        "gallery_image_hJxh8W": {
+          "type": "gallery-image",
+          "name": "t:general.gallery_image",
+          "settings": {
+            "image": "shopify://shop_images/picz-4_091c6516-6ce9-4483-83b8-5007af710c86.svg",
+            "alt_text": "",
+            "placeholder_text": "Image coming soon"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "gallery_video_gXakGr",
+        "gallery_image_iVbVNc",
+        "gallery_video_FNnfzg",
+        "gallery_image_bGAgEh",
+        "gallery_video_nyQwPN",
+        "gallery_image_XrgW9a",
+        "gallery_video_Jr3RC3",
+        "gallery_image_NKnwre",
+        "gallery_video_PkUiVi",
+        "gallery_image_hJxh8W"
+      ],
+      "name": "t:general.gruns_gallery",
+      "settings": {
+        "heading": "<p>The People Love Toasted!</p>",
+        "heading_mobile": "",
+        "enable_slide_border": true,
+        "enable_autoplay": true,
+        "show_navigation": true,
+        "background_color": "#f6f1ec",
+        "heading_color": "#212323",
+        "social_icon_1_link": "",
+        "social_icon_2_link": "",
+        "social_icon_3_link": ""
       }
     },
     "reviews_jrdVGD": {
@@ -709,80 +788,6 @@
         "padding_bottom": 100,
         "padding_top_mobile": 48,
         "padding_bottom_mobile": 48
-      }
-    },
-    "gruns_product_list_flavors_HMA": {
-      "type": "gruns-product-list",
-      "blocks": {
-        "product_card_kPnEQx": {
-          "type": "product-card",
-          "settings": {
-            "product": "blood-orange",
-            "background_image": "shopify://shop_images/Frame_2147236000.svg",
-            "image": "shopify://shop_images/Group_8_1.png",
-            "use_lottie_animation": false,
-            "flavor_name": "Blood Orange",
-            "flavor_name_color": "#b70141",
-            "description": "Bright. Smooth. Golden-hour ready.",
-            "price_text": "As low as $4.00 per can",
-            "button_label": "Add To Cart",
-            "button_background_color": "#212323",
-            "button_text_color": "#f6f1ec",
-            "show_learn_more": true,
-            "learn_more_label": ""
-          },
-          "blocks": {}
-        },
-        "product_card_CEY8Xa": {
-          "type": "product-card",
-          "settings": {
-            "product": "berry-acai",
-            "background_image": "shopify://shop_images/Frame_2147236002.svg",
-            "image": "shopify://shop_images/Group_5.png",
-            "use_lottie_animation": false,
-            "flavor_name": "Berry Acai",
-            "flavor_name_color": "#5e1a79",
-            "description": "Deep. Juicy. Easy to enjoy.",
-            "price_text": "As low as $4.00 per can",
-            "button_label": "Add To Cart",
-            "button_background_color": "#212323",
-            "button_text_color": "#f6f1ec",
-            "show_learn_more": true,
-            "learn_more_label": ""
-          },
-          "blocks": {}
-        },
-        "product_card_PVhUHH": {
-          "type": "product-card",
-          "settings": {
-            "product": "ginger-lime",
-            "background_image": "shopify://shop_images/Frame_2147236003.svg",
-            "image": "shopify://shop_images/Group_7_1.png",
-            "use_lottie_animation": false,
-            "flavor_name": "Ginger Lime",
-            "flavor_name_color": "#215332",
-            "description": "Crisp. Lively. Clean finish.",
-            "price_text": "As low as $4.00 per can",
-            "button_label": "Add To Cart",
-            "button_background_color": "#212323",
-            "button_text_color": "#f6f1ec",
-            "show_learn_more": true,
-            "learn_more_label": ""
-          },
-          "blocks": {}
-        }
-      },
-      "block_order": [
-        "product_card_kPnEQx",
-        "product_card_CEY8Xa",
-        "product_card_PVhUHH"
-      ],
-      "name": "t:general.product_list",
-      "settings": {
-        "overlap_previous_section": false,
-        "heading": "Choose Your Flavor",
-        "background_color": "#9ab2d5",
-        "heading_color": "#212323"
       }
     }
   },

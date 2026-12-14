@@ -1,72 +1,9 @@
-/** Critical CSS for the theme. This file is included on every page. */
 
-/* box-sizing/margin reset is already handled by tailwind.css's preflight. */
+/** Critical CSS for the theme.
+    This file is included on every page. */
 
-/* body {
-  display: flex;
-  flex-direction: column;
-  min-height: 100svh;
-} */
+/* Original theme styles */
 
-/* html:has(dialog[scroll-lock][open], details[scroll-lock][open]) {
-  overflow: hidden;
-} */
-
-/* img,
-picture,
-video,
-canvas,
-svg {
-  display: block;
-  max-width: 100%;
-  height: auto;
-} */
-
-/* input,
-textarea,
-select {
-  font: inherit;
-  border-radius: var(--style-border-radius-inputs);
-} */
-
-/* select {
-  background-color: var(--color-background);
-  color: currentcolor;
-} */
-
-/* dialog {
-  background-color: var(--color-background);
-  color: var(--color-foreground);
-} */
-
-/* p {
-  text-wrap: pretty;
-}
-p,
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  overflow-wrap: break-word;
-} */
-
-/* p:empty {
-  display: none;
-} */
-
-/* :is(p, h1, h2, h3, h4, h5, h6):first-child,
-:empty:first-child + :where(p, h1, h2, h3, h4, h5, h6) {
-  margin-block-start: 0;
-}
-
-:is(p, h1, h2, h3, h4, h5, h6):last-child,
-:where(p, h1, h2, h3, h4, h5, h6) + :has(+ :empty:last-child) {
-  margin-block-end: 0;
-} */
-
-/** Theme styles below */
 body {
   font-family: var(--font-primary--family);
   background-color: var(--color-background);
@@ -87,41 +24,147 @@ strong {
   font-weight: 500;
 }
 
-/** Section layout utilities */
 
-/**
- * Setup a grid that enables both full-width and constrained layouts
- * depending on the class of the child elements.
- *
- * By default, a minimum content margin is set on the left and right
- * sides of the section and the content is centered in the viewport to
- * not exceed the maximum page width.
- *
- * When a child element is given the `full-width` class, it will span
- * the entire viewport.
- */
-/* .shopify-section {
-  --content-width: min(
-    calc(var(--page-width) - var(--page-margin) * 2),
-    calc(100% - var(--page-margin) * 2)
-  );
-  --content-margin: minmax(var(--page-margin), 1fr);
-  --content-grid: var(--content-margin) var(--content-width)
-    var(--content-margin); */
+/* ==========================================
+   TOASTED - CONSISTENT BUTTON INTERACTIONS
+   ========================================== */
 
-/* This is required to make <img> elements work as background images */
-/* position: relative;
-  grid-template-columns: var(--content-grid);
-  display: grid;
-  width: 100%;
-} */
+:root {
+  --toasted-button-scale: 1.05;
+  --toasted-button-duration: 250ms;
+  --toasted-button-easing: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
 
-/* Child elements, by default, are constrained to the central column of the grid. */
-/* .shopify-section > * {
-  grid-column: 2;
-} */
 
-/* Child elements that use the full-width utility class span the entire viewport. */
-/* .shopify-section > .full-width {
-  grid-column: 1 / -1;
-} */
+/* Keep product button label and price together */
+
+[data-buy-button] [data-buy-button-content] {
+  gap: 8px;
+}
+
+[data-buy-button] [data-buy-button-content] span {
+  transform: none !important;
+  scale: none !important;
+}
+
+
+/* Apply the same transition to all supported CTA labels */
+
+@media (prefers-reduced-motion: no-preference) {
+
+  :is(
+    .button,
+    .navbar__right-button,
+    [data-buy-button],
+    [data-bundle-add],
+    [data-bundle-add-to-cart],
+    [data-see-more]
+  ):not(.faq-item__trigger):not(.accordion-item__trigger)
+  > span:not(.button__icon):not([aria-hidden="true"]) {
+    transform-origin: center center;
+    transition: transform
+      var(--toasted-button-duration)
+      var(--toasted-button-easing);
+  }
+
+}
+
+
+/* Desktop hover */
+
+@media (prefers-reduced-motion: no-preference)
+  and (hover: hover)
+  and (pointer: fine) {
+
+  :is(
+    .button,
+    .navbar__right-button,
+    [data-buy-button],
+    [data-bundle-add],
+    [data-bundle-add-to-cart],
+    [data-see-more]
+  ):not(.faq-item__trigger):not(.accordion-item__trigger):not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"]):hover
+  > span:not(.button__icon):not([aria-hidden="true"]) {
+    transform: scale(var(--toasted-button-scale));
+  }
+
+}
+
+
+/* Consistent click and mobile tap feedback */
+
+@media (prefers-reduced-motion: no-preference) {
+
+  :is(
+    .button,
+    .navbar__right-button,
+    [data-buy-button],
+    [data-bundle-add],
+    [data-bundle-add-to-cart],
+    [data-see-more]
+  ):not(.faq-item__trigger):not(.accordion-item__trigger):not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"]):active
+  > span:not(.button__icon):not([aria-hidden="true"]) {
+    transform: scale(var(--toasted-button-scale));
+  }
+
+}
+
+
+/* Preserve original button background appearance */
+
+:is(
+  .button,
+  .navbar__right-button,
+  [data-buy-button],
+  [data-bundle-add],
+  [data-bundle-add-to-cart],
+  [data-see-more]
+):not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"]):is(:hover, :active) {
+  opacity: 1 !important;
+}
+
+
+/* Keep FAQ and accordion questions stationary */
+
+:is(
+  .faq-item__trigger,
+  .accordion-item__trigger
+) {
+  transform: none !important;
+  scale: none !important;
+}
+
+:is(
+  .faq-item__trigger,
+  .accordion-item__trigger
+) > span:not([aria-hidden="true"]) {
+  transform: none !important;
+  scale: none !important;
+}
+/* Toasted - Consistent CTA Typography */
+
+:is(
+  .button,
+  .navbar__right-button,
+  [data-buy-button],
+  [data-bundle-add],
+  [data-bundle-add-to-cart],
+  [data-see-more]
+) {
+  font-family: var(--font-primary--family) !important;
+  font-weight: 500 !important;
+}
+
+:is(
+  .button,
+  .navbar__right-button,
+  [data-buy-button],
+  [data-bundle-add],
+  [data-bundle-add-to-cart],
+  [data-see-more]
+) > span:not(.button__icon):not([aria-hidden="true"]) {
+  font-family: inherit !important;
+  font-weight: inherit !important;
+}
+
+/* END TOASTED BUTTON INTERACTIONS */

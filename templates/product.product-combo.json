@@ -230,9 +230,9 @@
         "subscribe_card_background_image": "shopify://shop_images/Label.svg",
         "subscribe_pill_background_color": "#551f36",
         "subscribe_pill_text_color": "#f6f1ec",
-        "custom_button_text": "<p>Coming Soon</p>",
+        "custom_button_text": "<p>Add To Cart</p>",
         "show_sticky_cta": true,
-        "sticky_cta_label": "Coming Soon",
+        "sticky_cta_label": "Add To Cart",
         "sticky_cta_background_color": "#212323",
         "sticky_cta_background_opacity": 10,
         "sticky_cta_button_background_color": "#212323",
@@ -285,27 +285,6 @@
     "gruns_product_list_simple_xRbGxz": {
       "type": "gruns-product-list-simple",
       "blocks": {
-        "product_card_simple_zziMUU": {
-          "type": "product-card-simple",
-          "settings": {
-            "product": "ginger-lime",
-            "image": "shopify://shop_images/Ginger-Lime-Fruit-_3.png",
-            "alt_text": "",
-            "background_color": "#f0f0f0",
-            "background_image": "shopify://shop_images/front_2.svg",
-            "flavor_sticker": "shopify://shop_images/Group_159.svg",
-            "flavor_sticker_mobile": "shopify://shop_images/Group_159.png",
-            "badge_sticker": "shopify://shop_images/Group_110_1.svg",
-            "badge_sticker_mobile": "shopify://shop_images/Group_110.png",
-            "title": "Ginger Lime",
-            "description": "Real ginger with a little heat, cooled by\nfresh lime. Zesty, clean and easy to sip.",
-            "text_color": "#f6f1ec",
-            "button_label": "Add to Cart",
-            "button_background_color": "#f6f1ec",
-            "button_text_color": "#212323"
-          },
-          "blocks": {}
-        },
         "product_card_simple_hrhbQr": {
           "type": "product-card-simple",
           "settings": {
@@ -345,12 +324,33 @@
             "button_text_color": "#212323"
           },
           "blocks": {}
+        },
+        "product_card_simple_zziMUU": {
+          "type": "product-card-simple",
+          "settings": {
+            "product": "ginger-lime",
+            "image": "shopify://shop_images/Ginger-Lime-Fruit-_3.png",
+            "alt_text": "",
+            "background_color": "#f0f0f0",
+            "background_image": "shopify://shop_images/front_2.svg",
+            "flavor_sticker": "shopify://shop_images/Group_159.svg",
+            "flavor_sticker_mobile": "shopify://shop_images/Group_159.png",
+            "badge_sticker": "shopify://shop_images/Group_110_1.svg",
+            "badge_sticker_mobile": "shopify://shop_images/Group_110.png",
+            "title": "Ginger Lime",
+            "description": "Real ginger with a little heat, cooled by\nfresh lime. Zesty, clean and easy to sip.",
+            "text_color": "#f6f1ec",
+            "button_label": "Add to Cart",
+            "button_background_color": "#f6f1ec",
+            "button_text_color": "#212323"
+          },
+          "blocks": {}
         }
       },
       "block_order": [
-        "product_card_simple_zziMUU",
         "product_card_simple_hrhbQr",
-        "product_card_simple_cdWAHn"
+        "product_card_simple_cdWAHn",
+        "product_card_simple_zziMUU"
       ],
       "name": "t:general.product_list_simple",
       "settings": {
@@ -379,7 +379,7 @@
               "type": "feature-highlight",
               "settings": {
                 "title": "Rhodiola",
-                "icon": "shopify://shop_images/Group_88.svg"
+                "icon": "shopify://shop_images/Group_88_634c1709-7fcd-44c6-aba2-012293718ece.svg"
               },
               "blocks": {}
             },
@@ -533,7 +533,7 @@
             "flavor_name_color": "#215332",
             "description": "Crisp. Lively. Clean finish.",
             "price_text": "$15. Use code FREETHREE for $15 off.",
-            "button_label": "Coming Soon",
+            "button_label": "Add To Cart",
             "button_background_color": "#212323",
             "button_text_color": "#f6f1ec",
             "show_learn_more": true,
@@ -564,7 +564,7 @@
           "name": "t:general.gallery_video",
           "settings": {
             "video": "shopify://files/videos/0819.mov",
-            "thumbnail": "shopify://shop_images/picz_23201cfd-1321-47c2-b526-aa2a671c13e2.png",
+            "thumbnail": "shopify://shop_images/picz_2b389744-dc9a-4010-a670-a45ea6fb2141.png",
             "alt_text": "",
             "placeholder_text": "Video coming soon"
           },
@@ -573,7 +573,7 @@
         "gallery_image_iVbVNc": {
           "type": "gallery-image",
           "settings": {
-            "image": "shopify://shop_images/picz-1_e1dc142c-abe7-4a63-b933-cce278ad2bd8.png",
+            "image": "shopify://shop_images/picz_2a478c47-23e6-4178-ba35-505bba1608a0.svg",
             "alt_text": "",
             "placeholder_text": "Image coming soon"
           },
@@ -584,7 +584,7 @@
           "name": "t:general.gallery_video",
           "settings": {
             "video": "shopify://files/videos/IMG_7803 (1).MOV",
-            "thumbnail": "shopify://shop_images/picz-2_859761b1-a7c3-4248-8414-a3ff9ee422fd.png",
+            "thumbnail": "shopify://shop_images/picz-1_70eb722b-f93c-41f7-8efa-78de441d4290.png",
             "alt_text": "",
             "placeholder_text": "Video coming soon"
           },
@@ -594,7 +594,7 @@
           "type": "gallery-image",
           "name": "t:general.gallery_image",
           "settings": {
-            "image": "shopify://shop_images/picz-3_df90fe3b-bd8a-4f85-8db2-c0e891115a27.png",
+            "image": "shopify://shop_images/picz-1_537cb254-614d-44c3-abf5-d8e64e41e12a.svg",
             "alt_text": "",
             "placeholder_text": "Image coming soon"
           },
@@ -605,7 +605,7 @@
           "name": "t:general.gallery_video",
           "settings": {
             "video": "shopify://files/videos/0819(1)d.mov",
-            "thumbnail": "shopify://shop_images/picz-4_48af9293-2881-49b1-9e83-066d8c2161fd.png",
+            "thumbnail": "shopify://shop_images/picz-2_74b81b8c-34b1-401f-9b30-bbea04712a5c.png",
             "alt_text": "",
             "placeholder_text": "Video coming soon"
           },
@@ -615,7 +615,7 @@
           "type": "gallery-image",
           "name": "t:general.gallery_image",
           "settings": {
-            "image": "shopify://shop_images/picz-5_f04357cb-9867-4e77-8009-7fce23e41e7b.png",
+            "image": "shopify://shop_images/picz-2_0ae36007-4d0e-4ff6-ad30-032cf0fa463a.svg",
             "alt_text": "",
             "placeholder_text": "Image coming soon"
           },
@@ -636,7 +636,7 @@
           "type": "gallery-image",
           "name": "t:general.gallery_image",
           "settings": {
-            "image": "shopify://shop_images/picz-7_bde9de10-7b91-431b-9165-12d0744f1780.png",
+            "image": "shopify://shop_images/picz-3_1ff3c5f1-073e-4040-a259-c8023bb5cdcb.svg",
             "alt_text": "",
             "placeholder_text": "Image coming soon"
           },
@@ -647,7 +647,7 @@
           "name": "t:general.gallery_video",
           "settings": {
             "video": "shopify://files/videos/BO REV.mp4",
-            "thumbnail": "shopify://shop_images/picz-8_7358e645-76e7-4311-ace0-9cc9c5ced115.png",
+            "thumbnail": "shopify://shop_images/picz-4_9b74f4bc-d579-4ac1-8d2d-31eae261134c.png",
             "alt_text": "",
             "placeholder_text": "Video coming soon"
           },
@@ -657,7 +657,7 @@
           "type": "gallery-image",
           "name": "t:general.gallery_image",
           "settings": {
-            "image": "shopify://shop_images/picz-9_8bf383f9-cf21-43b9-8574-9d7e5c785c9d.png",
+            "image": "shopify://shop_images/picz-4_ba36b85d-12d0-44c7-8553-ea6525b4a2e3.svg",
             "alt_text": "",
             "placeholder_text": "Image coming soon"
           },
@@ -681,7 +681,7 @@
         "heading": "<p>The People Love Toasted!</p>",
         "heading_mobile": "",
         "enable_slide_border": true,
-        "enable_autoplay": false,
+        "enable_autoplay": true,
         "show_navigation": true,
         "background_color": "#f6f1ec",
         "heading_color": "#212323",

@@ -1,7 +1,6 @@
+
 {% doc %}
-  Renders "Drops, Events & Good moments. @drinktoasted" — a heading and an
-  infinite scrolling Swiper carousel of gallery-image and gallery-video
-  blocks, with previous/next controls and 2 items per view on mobile.
+  Renders an infinite scrolling gallery with images and videos.
 {% enddoc %}
 
 <section
@@ -10,10 +9,20 @@
 >
   {% if section.settings.background_image %}
     <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
-      {{ section.settings.background_image | image_url: width: section.settings.background_image.width | image_tag: class: 'absolute inset-0 w-full h-full object-cover object-bottom', widths: '800, 1200, 1600, 2400, 3200', sizes: '100vw', loading: 'lazy', alt: '' }}
+      {{ section.settings.background_image
+        | image_url: width: section.settings.background_image.width
+        | image_tag:
+          class: 'absolute inset-0 w-full h-full object-cover object-bottom',
+          widths: '800, 1200, 1600, 2400, 3200',
+          sizes: '100vw',
+          loading: 'lazy',
+          alt: ''
+      }}
     </div>
   {% endif %}
+
   <div class="relative z-10 mx-auto flex w-full max-w-[1920px] flex-col items-center gap-8 pt-[40px] pb-[60px] sm:py-[60px] lg:gap-[60px] lg:py-[100px] xl:pb-[100px] lg:px-[120px]">
+
     {% if section.settings.heading_mobile != blank %}
       <div
         class="section-heading font-[family-name:var(--font-heading--family)] order-1 mx-auto max-w-[305px] min-[470px]:max-w-[460px] text-center text-[color:var(--gruns-gallery-heading-color)] px-5 sm:hidden"
@@ -37,6 +46,7 @@
         class="order-3 relative flex w-full items-center gap-1 sm:order-none sm:gap-4"
         data-autoplay="{{ section.settings.enable_autoplay }}"
       >
+
         {% if section.settings.show_navigation %}
           <button
             type="button"
@@ -76,11 +86,13 @@
             </span>
           </button>
         {% endif %}
+
       </gruns-gallery-carousel>
     {% endif %}
 
     {% if section.settings.social_icon_1_image or section.settings.social_icon_2_image or section.settings.social_icon_3_image %}
       <div class="order-2 flex items-center justify-center gap-[18px] sm:order-none xl:gap-[15px]">
+
         {% if section.settings.social_icon_1_image and section.settings.social_icon_1_link != blank %}
           <a
             href="{{ section.settings.social_icon_1_link }}"
@@ -119,68 +131,631 @@
             }}
           </a>
         {% endif %}
+
       </div>
     {% endif %}
+
   </div>
 </section>
 
 <script>
-  document.addEventListener('DOMContentLoaded', () => {
-    const initSwiper = (carouselEl) => {
-      if (!carouselEl || carouselEl.swiper || typeof Swiper === 'undefined') return;
+  (() => {
 
-      const prevEl = carouselEl.querySelector('[data-gallery-prev]');
-      const nextEl = carouselEl.querySelector('[data-gallery-next]');
-      const autoplayEnabled = carouselEl.dataset.autoplay === 'true';
+    function enableGalleryGlide(swiper, carousel, autoplayEnabled) {
 
-      const swiperOptions = {
-        slidesPerView: 1.8,
-        loop: true,
-        grabCursor: true,
-        autoplay: autoplayEnabled
-          ? {
-              delay: 3000,
-              disableOnInteraction: false,
-            }
-          : false,
-        breakpoints: {
-          425: {
-            slidesPerView: 2.5,
-          },
-          640: {
-            slidesPerView: 4,
-          },
-          1024: {
-            slidesPerView: 4,
-          },
-          1280: {
-            slidesPerView: 5,
-          },
-        },
-      };
+      const motion = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+      );
 
-      if (prevEl && nextEl) {
-        swiperOptions.navigation = {
-          prevEl: prevEl,
-          nextEl: nextEl,
-        };
+      const mobile = window.matchMedia(
+        '(max-width: 639px)'
+      );
+
+      const speed = 30;
+      const mobileDelay = 200;
+      const mobileTransition = 2200;
+
+      const controller = new AbortController();
+      const signal = controller.signal;
+
+      let visible = false;
+      let hovered = false;
+      let dragging = false;
+      let holding = false;
+      let selectedSlide = null;
+      let frame = 0;
+      let lastTime = 0;
+      let resumeTimer;
+      let mobileTimer;
+      let holdPointer = null;
+      let highlightTimer;
+
+      carousel.setAttribute('data-gallery-glide', '');
+
+      const videoPlaying = () =>
+        Array.from(carousel.querySelectorAll('video')).some(
+          video => !video.paused && !video.ended
+        );
+
+      const canGlide = () =>
+        autoplayEnabled &&
+        !swiper.destroyed &&
+        !swiper.isLocked &&
+        visible &&
+        !document.hidden &&
+        !motion.matches &&
+        !hovered &&
+        !dragging &&
+        !holding &&
+        !selectedSlide &&
+        !swiper.animating &&
+        !videoPlaying() &&
+        !carousel.querySelector(':focus-visible');
+
+      function stop() {
+        cancelAnimationFrame(frame);
+        clearTimeout(mobileTimer);
+
+        frame = 0;
+        mobileTimer = null;
+        lastTime = 0;
       }
 
-      new Swiper(carouselEl.querySelector('.swiper'), swiperOptions);
-    };
+      function glide(time) {
 
-    const initAllSwipers = () => {
-      document.querySelectorAll('gruns-gallery-carousel').forEach((carouselEl) => initSwiper(carouselEl));
-    };
+        frame = 0;
 
-    initAllSwipers();
+        if (!canGlide() || mobile.matches) {
+          stop();
+          return;
+        }
 
-    // Support Shopify Theme Editor re-initialization
-    document.addEventListener('shopify:section:load', initAllSwipers);
-  });
+        const delta = lastTime
+          ? Math.min((time - lastTime) / 1000, 0.05)
+          : 0;
+
+        lastTime = time;
+
+        let position = -swiper.getTranslate();
+
+        let next = swiper.snapGrid.find(
+          point => point > position + 0.1
+        );
+
+        if (next === undefined) {
+
+          swiper.loopFix({
+            direction: 'next'
+          });
+
+          position = -swiper.getTranslate();
+
+          next = swiper.snapGrid.find(
+            point => point > position + 0.1
+          );
+        }
+
+        if (next === undefined) {
+          frame = requestAnimationFrame(glide);
+          return;
+        }
+
+        const target = Math.min(
+          position + speed * delta,
+          next
+        );
+
+        swiper.setTransition(0);
+        swiper.setTranslate(-target);
+        swiper.updateProgress(-target);
+
+        if (target >= next - 0.01) {
+
+          swiper.updateActiveIndex();
+          swiper.updateSlidesClasses();
+
+          swiper.loopFix({
+            direction: 'next'
+          });
+        }
+
+        frame = requestAnimationFrame(glide);
+      }
+
+      function scheduleMobileSlide() {
+
+        if (mobileTimer || !canGlide()) return;
+
+        mobileTimer = setTimeout(() => {
+
+          mobileTimer = null;
+
+          if (!canGlide() || !mobile.matches) return;
+
+          swiper.slideNext(
+            mobileTransition
+          );
+
+          if (!swiper.animating) {
+            update();
+          }
+
+        }, mobileDelay);
+      }
+
+      function update() {
+
+        if (!canGlide()) {
+          stop();
+          return;
+        }
+
+        if (mobile.matches) {
+
+          cancelAnimationFrame(frame);
+          frame = 0;
+          lastTime = 0;
+
+          scheduleMobileSlide();
+
+        } else {
+
+          clearTimeout(mobileTimer);
+          mobileTimer = null;
+
+          if (!frame) {
+            lastTime = 0;
+            frame = requestAnimationFrame(glide);
+          }
+        }
+      }
+
+      function clearSelection() {
+
+        clearTimeout(highlightTimer);
+
+        if (selectedSlide) {
+          selectedSlide.classList.remove('is-highlighted');
+        }
+
+        selectedSlide = null;
+
+        update();
+      }
+
+      function selectSlide(slide) {
+
+        if (!slide) return;
+
+        if (selectedSlide === slide) {
+          update();
+          return;
+        }
+
+        clearTimeout(highlightTimer);
+
+        if (selectedSlide) {
+          selectedSlide.classList.remove('is-highlighted');
+        }
+
+        selectedSlide = slide;
+
+        stop();
+
+        if (mobile.matches) {
+
+          const index = Array.from(swiper.slides)
+            .indexOf(slide);
+
+          const duration = motion.matches ? 0 : 320;
+
+          if (index >= 0) {
+
+            swiper.slideTo(
+              index,
+              duration
+            );
+          }
+
+          highlightTimer = setTimeout(() => {
+
+            if (selectedSlide === slide) {
+              slide.classList.add('is-highlighted');
+            }
+
+          }, duration);
+
+        } else {
+
+          slide.classList.add('is-highlighted');
+        }
+
+        update();
+      }
+
+      function releaseTouch(event) {
+
+        if (!holding || event.pointerId !== holdPointer) return;
+
+        clearTimeout(resumeTimer);
+
+        holdPointer = null;
+
+        resumeTimer = setTimeout(() => {
+
+          holding = false;
+
+          update();
+
+        }, 800);
+      }
+
+      const observer = new IntersectionObserver(([entry]) => {
+
+        visible = entry.isIntersecting;
+
+        update();
+      });
+
+      observer.observe(carousel);
+
+      carousel.addEventListener('pointerenter', event => {
+
+        if (event.pointerType !== 'mouse') return;
+
+        hovered = true;
+
+        update();
+
+      }, { signal });
+
+      carousel.addEventListener('pointerleave', () => {
+
+        hovered = false;
+
+        update();
+
+      }, { signal });
+
+      carousel.addEventListener('pointerdown', event => {
+
+        if (event.pointerType === 'mouse') return;
+
+        clearTimeout(resumeTimer);
+
+        holding = true;
+        holdPointer = event.pointerId;
+
+        update();
+
+      }, {
+        capture: true,
+        passive: true,
+        signal
+      });
+
+      window.addEventListener(
+        'pointerup',
+        releaseTouch,
+        { signal }
+      );
+
+      window.addEventListener(
+        'pointercancel',
+        releaseTouch,
+        { signal }
+      );
+
+      carousel.addEventListener('click', event => {
+
+        if (!swiper.allowClick) return;
+
+        const slide = event.target.closest('.swiper-slide');
+
+        if (!slide || !carousel.contains(slide)) return;
+
+        selectSlide(slide);
+
+      }, { signal });
+
+      document.addEventListener('click', event => {
+
+        if (!selectedSlide) return;
+
+        if (!selectedSlide.contains(event.target)) {
+          clearSelection();
+        }
+
+      }, { signal });
+
+      document.addEventListener('keydown', event => {
+
+        if (event.key === 'Escape') {
+          clearSelection();
+        }
+
+      }, { signal });
+
+      carousel.addEventListener(
+        'focusin',
+        update,
+        { signal }
+      );
+
+      carousel.addEventListener('focusout', () => {
+
+        requestAnimationFrame(update);
+
+      }, { signal });
+
+      carousel.addEventListener('play', event => {
+
+        const slide = event.target.closest('.swiper-slide');
+
+        if (slide) {
+          selectSlide(slide);
+        }
+
+        update();
+
+      }, {
+        capture: true,
+        signal
+      });
+
+      carousel.addEventListener('playing', update, {
+        capture: true,
+        signal
+      });
+
+      carousel.addEventListener('pause', update, {
+        capture: true,
+        signal
+      });
+
+      carousel.addEventListener('ended', update, {
+        capture: true,
+        signal
+      });
+
+      swiper.on('touchStart', () => {
+
+        dragging = true;
+
+        update();
+      });
+
+      swiper.on('sliderFirstMove', () => {
+
+        clearSelection();
+      });
+
+      swiper.on('touchEnd', () => {
+
+        dragging = false;
+
+        requestAnimationFrame(update);
+      });
+
+      swiper.on('transitionStart', stop);
+
+      swiper.on('transitionEnd', update);
+
+      swiper.on('resize', () => {
+
+        stop();
+
+        requestAnimationFrame(update);
+      });
+
+      function handleBreakpointChange() {
+
+        stop();
+
+        clearSelection();
+
+        requestAnimationFrame(() => {
+
+          if (swiper.destroyed) return;
+
+          swiper.update();
+
+          if (mobile.matches) {
+            swiper.slideTo(swiper.activeIndex, 0);
+          }
+
+          update();
+        });
+      }
+
+      document.addEventListener(
+        'visibilitychange',
+        update,
+        { signal }
+      );
+
+      motion.addEventListener(
+        'change',
+        update
+      );
+
+      mobile.addEventListener(
+        'change',
+        handleBreakpointChange
+      );
+
+      swiper.on('beforeDestroy', () => {
+
+        stop();
+
+        clearTimeout(resumeTimer);
+        clearTimeout(highlightTimer);
+
+        observer.disconnect();
+        controller.abort();
+
+        motion.removeEventListener(
+          'change',
+          update
+        );
+
+        mobile.removeEventListener(
+          'change',
+          handleBreakpointChange
+        );
+      });
+
+      update();
+    }
+
+    function initAllSwipers() {
+
+      if (typeof Swiper === 'undefined') return;
+
+      document.querySelectorAll(
+        'gruns-gallery-carousel'
+      ).forEach(carousel => {
+
+        const swiperEl = carousel.querySelector('.swiper');
+
+        if (!swiperEl || swiperEl.swiper) return;
+
+        const section = carousel.closest('.gruns-gallery');
+
+        const headings =
+          section?.querySelectorAll('.section-heading') || [];
+
+        const isTestimonialGallery = Array.from(headings).some(
+  heading => {
+    const text = heading.textContent.toLowerCase();
+
+    return (
+      text.includes('the people love toasted') ||
+      text.includes('drops') ||
+      text.includes('good moments')
+    );
+  }
+);
+
+        const autoplayEnabled =
+          carousel.dataset.autoplay === 'true';
+
+        const useGlide =
+          autoplayEnabled && isTestimonialGallery;
+
+        const prevEl =
+          carousel.querySelector('[data-gallery-prev]');
+
+        const nextEl =
+          carousel.querySelector('[data-gallery-next]');
+
+        const options = {
+
+          slidesPerView: 1.8,
+
+          centeredSlides: isTestimonialGallery,
+
+          slidesPerGroup: 1,
+
+          loop: true,
+
+          grabCursor: true,
+
+          speed: 300,
+
+          autoplay: autoplayEnabled && !useGlide
+            ? {
+                delay: 3000,
+                disableOnInteraction: false
+              }
+            : false,
+
+          breakpoints: {
+  0: {
+    slidesPerView: 1.95,
+    centeredSlides: isTestimonialGallery
+  },
+  425: {
+    slidesPerView: 2.7,
+    centeredSlides: isTestimonialGallery
+  },
+  640: {
+    slidesPerView: 4,
+    centeredSlides: false
+  },
+  1024: {
+    slidesPerView: 4,
+    centeredSlides: false
+  },
+  1280: {
+    slidesPerView: 5,
+    centeredSlides: false
+  }
+}
+        };
+
+        if (prevEl && nextEl) {
+
+          options.navigation = {
+            prevEl,
+            nextEl
+          };
+        }
+
+        const swiper = new Swiper(
+          swiperEl,
+          options
+        );
+
+        if (isTestimonialGallery) {
+
+          enableGalleryGlide(
+            swiper,
+            carousel,
+            autoplayEnabled
+          );
+        }
+      });
+    }
+
+    if (document.readyState === 'loading') {
+
+      document.addEventListener(
+        'DOMContentLoaded',
+        initAllSwipers,
+        { once: true }
+      );
+
+    } else {
+
+      initAllSwipers();
+    }
+
+    document.addEventListener(
+      'shopify:section:load',
+      initAllSwipers
+    );
+
+    document.addEventListener(
+      'shopify:section:unload',
+      event => {
+
+        event.target.querySelectorAll(
+          'gruns-gallery-carousel .swiper'
+        ).forEach(element => {
+
+          if (element.swiper) {
+            element.swiper.destroy(true, true);
+          }
+        });
+      }
+    );
+
+  })();
 </script>
 
 {% stylesheet %}
+
   .gruns-gallery__track {
     box-sizing: border-box;
   }
@@ -205,12 +780,117 @@
     transform: rotate(-90deg);
   }
 
+  gruns-gallery-carousel[data-gallery-glide]
+  .gruns-gallery__swiper {
+    padding-top: 65px;
+    padding-bottom: 65px;
+    margin-top: -65px;
+    margin-bottom: -65px;
+    overflow: hidden;
+  }
+
+  gruns-gallery-carousel[data-gallery-glide]
+  .gruns-gallery__track {
+    overflow: visible;
+  }
+
+  gruns-gallery-carousel[data-gallery-glide]
+  .swiper-slide {
+    position: relative;
+    overflow: visible;
+    z-index: 1;
+  }
+
+  gruns-gallery-carousel[data-gallery-glide]
+  .gruns-gallery__slide {
+    transform: scale(1);
+    transform-origin: center center;
+    transition: transform 300ms
+      cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    cursor: pointer;
+  }
+
+  @media (min-width: 640px) and (hover: hover) and (pointer: fine) {
+
+    gruns-gallery-carousel[data-gallery-glide]
+    .swiper-slide:hover {
+      z-index: 5;
+    }
+
+    gruns-gallery-carousel[data-gallery-glide]
+    .swiper-slide:not(.is-highlighted):hover
+    .gruns-gallery__slide {
+      transform: scale(1.05);
+    }
+  }
+
+  gruns-gallery-carousel[data-gallery-glide]
+  .swiper-slide.is-highlighted {
+    z-index: 20;
+  }
+
+  gruns-gallery-carousel[data-gallery-glide]
+  .swiper-slide.is-highlighted
+  .gruns-gallery__slide {
+    transform: scale(1.2);
+  }
+
+  @media (max-width: 639px) {
+
+    gruns-gallery-carousel[data-gallery-glide]
+.gruns-gallery__track {
+  transition-timing-function: linear !important;
+}
+    gruns-gallery-carousel[data-gallery-glide]
+    .gruns-gallery__swiper {
+      padding-top: 50px;
+      padding-bottom: 50px;
+      margin-top: -50px;
+      margin-bottom: -50px;
+      overflow: hidden;
+    }
+
+    gruns-gallery-carousel[data-gallery-glide]
+.gruns-gallery__slide {
+  transform: scale(0.9);
+  transform-origin: center center;
+  padding-left: 4px !important;
+  padding-right: 4px !important;
+  transition: transform 300ms
+    cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+    gruns-gallery-carousel[data-gallery-glide]
+    .swiper-slide.is-highlighted
+    .gruns-gallery__slide {
+      transform: scale(1.08);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+
+    gruns-gallery-carousel[data-gallery-glide]
+    .gruns-gallery__slide {
+      transition: none !important;
+      animation: none !important;
+    }
+
+    gruns-gallery-carousel[data-gallery-glide]
+    .swiper-slide:not(.is-highlighted):hover
+    .gruns-gallery__slide {
+      transform: none;
+    }
+  }
+
 {% endstylesheet %}
 
 {% schema %}
 {
   "name": "t:general.gruns_gallery",
-  "blocks": [{ "type": "gallery-image" }, { "type": "gallery-video" }],
+  "blocks": [
+    { "type": "gallery-image" },
+    { "type": "gallery-video" }
+  ],
   "settings": [
     {
       "type": "header",

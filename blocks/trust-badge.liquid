@@ -12,11 +12,10 @@
 <div class="trust-badge flex min-w-0 flex-1 flex-col items-center sm:w-auto sm:flex-none" {{ block.shopify_attributes }}>
   <div class="trust-badge__icon size-[56px] shrink-0 mb-[4px] drop-shadow-[-2px_3px_5.7px_rgba(0,0,0,0.22)] sm:mb-0 sm:size-[78px] lg:size-[5.4167vw]">
     {% if block.settings.icon %}
-      {% assign full_w = block.settings.icon.width | append: '' %}
-{{
+      {{
         block.settings.icon
-        | image_url: width: block.settings.icon.width
-        | image_tag: widths: full_w, width: 202, height: 202, class: 'size-full object-contain', alt: block.settings.label
+        | image_url: width: 202
+        | image_tag: width: 202, height: 202, class: 'size-full object-contain', alt: block.settings.label
       }}
     {% endif %}
   </div>

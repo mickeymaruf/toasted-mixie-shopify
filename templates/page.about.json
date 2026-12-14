@@ -204,8 +204,8 @@
               "settings": {
                 "heading": "",
                 "heading_mobile": "",
-                "body": "<p>Toasted started as a brunch party built around a simple idea: bringing people together without making alcohol the center of everything.&nbsp;</p><p>Turns out, we weren’t the only ones looking for something different.</p>",
-                "body_mobile": "<p>Toasted started as a brunch party built around a simple idea: bringing people together without making alcohol the center of everything.<br/>Turns out, we weren’t the only ones looking for something different.</p>",
+                "body": "<p>Toasted started as a brunch party built around a simple idea: bringing people together without making alcohol the center of everything.&nbsp;<br/><br/>Turns out, we weren’t the only ones looking for something different.</p>",
+                "body_mobile": "<p>Toasted started as a brunch party built around a simple idea: bringing people together without making alcohol the center of everything.<br/><br/>Turns out, we weren’t the only ones looking for something different.</p>",
                 "background_color": "#626c8d",
                 "text_color": "#f6f1ec",
                 "width": "2",
@@ -595,7 +595,7 @@
       "settings": {
         "heading": "<p>The <em>Chill</em> Drink</p>",
         "subheading": "A functional relaxation beverage made with real fruit",
-        "background_color": "#F6F1EC",
+        "background_color": "#f6f1ec",
         "heading_color": "#212323",
         "show_heading_background": false
       }
@@ -837,7 +837,7 @@
         "heading": "<p>The People Love Toasted!</p>",
         "heading_mobile": "",
         "enable_slide_border": true,
-        "enable_autoplay": false,
+        "enable_autoplay": true,
         "show_navigation": true,
         "background_color": "#636d90",
         "heading_color": "#f6f1ec",

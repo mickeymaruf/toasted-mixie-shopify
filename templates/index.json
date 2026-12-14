@@ -451,7 +451,7 @@
             "flavor_name_color": "#215332",
             "description": "Crisp. Lively. Clean finish.",
             "price_text": "$15. Use code FREETHREE for $15 off.",
-            "button_label": "Coming Soon",
+            "button_label": "Add To Cart",
             "button_background_color": "#212323",
             "button_text_color": "#f6f1ec",
             "show_learn_more": true,
@@ -529,7 +529,7 @@
                 "flavor_name": "<p>Blood Orange<br/>12 Pack</p>",
                 "flavor_name_mobile": "<p>Blood Orange 12 Pack</p>",
                 "flavor_style": "blood_orange",
-                "card_image": "shopify://shop_images/Group_191.png",
+                "card_image": "shopify://shop_images/Group_192_0b90d8d0-e25d-462c-baec-038636d74b97.png",
                 "button_label": "Add to cart",
                 "button_background_color": "#212323",
                 "button_text_color": "#f6f1ec",
@@ -546,7 +546,7 @@
                 "flavor_name": "<p>Berry Acai<br/>12 Pack</p>",
                 "flavor_name_mobile": "<p>Berry Acai 12 Pack</p>",
                 "flavor_style": "blood_orange",
-                "card_image": "shopify://shop_images/Group_188.png",
+                "card_image": "shopify://shop_images/Group_189_9b9a325a-4d58-4235-84f8-183d4a7a8b7f.png",
                 "button_label": "Add to cart",
                 "button_background_color": "#212323",
                 "button_text_color": "#f6f1ec",
@@ -563,7 +563,7 @@
                 "flavor_name": "<p>Ginger Lime<br/>12 Pack</p>",
                 "flavor_name_mobile": "<p>Ginger Lime 12 Pack</p>",
                 "flavor_style": "blood_orange",
-                "card_image": "shopify://shop_images/Group_189.png",
+                "card_image": "shopify://shop_images/Group_190.png",
                 "button_label": "Add to cart",
                 "button_background_color": "#212323",
                 "button_text_color": "#f6f1ec",
@@ -594,7 +594,7 @@
         "bundle_image": "shopify://shop_images/Group_191_1.png",
         "bundle_background_color": "#f9d5c0",
         "bundle_text_color": "#212323",
-        "background_image": "shopify://shop_images/flam.png",
+        "background_image": "shopify://shop_images/flam.svg",
         "background_color": "#551f36",
         "heading_color": "#f6f1ec"
       }
@@ -640,9 +640,9 @@
       ],
       "name": "t:general.quality_badges",
       "settings": {
-        "heading": "<p>3rd party-tested for potency, purity, &amp; safety</p>",
+        "heading": "<p>3rd party-tested for potency, purity, & safety</p>",
         "description": "",
-        "background_image": "shopify://shop_images/Frame_2147236267.png",
+        "background_image": "shopify://shop_images/bui.svg",
         "background_color": "#636d90",
         "heading_color": "#f6f1ec"
       }
@@ -1045,7 +1045,7 @@
           "name": "t:general.gallery_video",
           "settings": {
             "video": "shopify://files/videos/0819.mov",
-            "thumbnail": "shopify://shop_images/picz_23201cfd-1321-47c2-b526-aa2a671c13e2.png",
+            "thumbnail": "shopify://shop_images/picz_0ae6909c-dbb5-445a-8c1d-f40a56bd01a6.png",
             "alt_text": "",
             "placeholder_text": "Video coming soon"
           },
@@ -1054,7 +1054,7 @@
         "gallery_image_iVbVNc": {
           "type": "gallery-image",
           "settings": {
-            "image": "shopify://shop_images/picz-1_e1dc142c-abe7-4a63-b933-cce278ad2bd8.png",
+            "image": "shopify://shop_images/picz_6ebc717b-c0b9-475d-9d73-02e4cd77a00e.svg",
             "alt_text": "",
             "placeholder_text": "Image coming soon"
           },
@@ -1065,7 +1065,7 @@
           "name": "t:general.gallery_video",
           "settings": {
             "video": "shopify://files/videos/IMG_7803 (1).MOV",
-            "thumbnail": "shopify://shop_images/picz-2_859761b1-a7c3-4248-8414-a3ff9ee422fd.png",
+            "thumbnail": "shopify://shop_images/picz-1_25c82de1-ecd5-4cdf-8415-e65325c3407e.png",
             "alt_text": "",
             "placeholder_text": "Video coming soon"
           },
@@ -1075,7 +1075,7 @@
           "type": "gallery-image",
           "name": "t:general.gallery_image",
           "settings": {
-            "image": "shopify://shop_images/picz-3_df90fe3b-bd8a-4f85-8db2-c0e891115a27.png",
+            "image": "shopify://shop_images/picz-1_620bc847-30c7-4237-873c-61561be2dfe8.svg",
             "alt_text": "",
             "placeholder_text": "Image coming soon"
           },
@@ -1086,7 +1086,7 @@
           "name": "t:general.gallery_video",
           "settings": {
             "video": "shopify://files/videos/0819(1)d.mov",
-            "thumbnail": "shopify://shop_images/picz-4_48af9293-2881-49b1-9e83-066d8c2161fd.png",
+            "thumbnail": "shopify://shop_images/picz-2_da886807-5458-45c9-8364-4f5dd484d683.png",
             "alt_text": "",
             "placeholder_text": "Video coming soon"
           },
@@ -1096,7 +1096,7 @@
           "type": "gallery-image",
           "name": "t:general.gallery_image",
           "settings": {
-            "image": "shopify://shop_images/picz-5_f04357cb-9867-4e77-8009-7fce23e41e7b.png",
+            "image": "shopify://shop_images/picz-2_2f1c432e-8df2-448d-aabb-556ccc874ac0.svg",
             "alt_text": "",
             "placeholder_text": "Image coming soon"
           },
@@ -1117,7 +1117,7 @@
           "type": "gallery-image",
           "name": "t:general.gallery_image",
           "settings": {
-            "image": "shopify://shop_images/picz-7_bde9de10-7b91-431b-9165-12d0744f1780.png",
+            "image": "shopify://shop_images/picz-3_aedd269f-3ee9-4476-a21e-37c988855930.svg",
             "alt_text": "",
             "placeholder_text": "Image coming soon"
           },
@@ -1128,7 +1128,7 @@
           "name": "t:general.gallery_video",
           "settings": {
             "video": "shopify://files/videos/BO REV.mp4",
-            "thumbnail": "shopify://shop_images/picz-8_7358e645-76e7-4311-ace0-9cc9c5ced115.png",
+            "thumbnail": "shopify://shop_images/picz-4_3bb39a67-b4d8-4a5c-95d4-82373fdb8784.png",
             "alt_text": "",
             "placeholder_text": "Video coming soon"
           },
@@ -1138,7 +1138,7 @@
           "type": "gallery-image",
           "name": "t:general.gallery_image",
           "settings": {
-            "image": "shopify://shop_images/picz-9_8bf383f9-cf21-43b9-8574-9d7e5c785c9d.png",
+            "image": "shopify://shop_images/picz-4_9afd355f-86c5-4368-8d97-bad7559114c3.svg",
             "alt_text": "",
             "placeholder_text": "Image coming soon"
           },
@@ -1162,7 +1162,7 @@
         "heading": "<p>The People Love Toasted!</p>",
         "heading_mobile": "",
         "enable_slide_border": true,
-        "enable_autoplay": false,
+        "enable_autoplay": true,
         "show_navigation": true,
         "background_color": "#f6f1ec",
         "heading_color": "#212323",
@@ -1178,10 +1178,10 @@
         "show_rating_section": false,
         "star_count": 5,
         "rating_text": "<p><strong>4.8</strong> Rating <strong>• 100,000</strong> Reviews <strong>• 1,000,000+</strong> Members</p>",
-        "heading": "<p>Subscribe<br/>& Save The Most</p>",
+        "heading": "<p>Subscribe &</p><p>Save The Most</p>",
         "heading_mobile": "",
-        "description": "<p>Never run out so you can enjoy anytime you’re<br/>ready to chill</p>",
-        "mobile_description": "<p>A functional relaxation beverage made with real fruit. Present in the moment.</p>",
+        "description": "<p>Never run out so you can enjoy anytime&nbsp;</p><p>you’re ready to chill</p>",
+        "mobile_description": "<p>Never run out so you can enjoy anytime you’re ready to chill</p>",
         "show_button": true,
         "button_label": "Subscribe & Save",
         "button_link": "/collections/shop-all",
@@ -1198,6 +1198,36 @@
     "gruns_gallery_AAGdfP": {
       "type": "gruns-gallery",
       "blocks": {
+        "gallery_image_9Qy97E": {
+          "type": "gallery-image",
+          "name": "t:general.gallery_image",
+          "settings": {
+            "image": "shopify://shop_images/1_2.png",
+            "alt_text": "",
+            "placeholder_text": "Image coming soon"
+          },
+          "blocks": {}
+        },
+        "gallery_image_JzHtkE": {
+          "type": "gallery-image",
+          "name": "t:general.gallery_image",
+          "settings": {
+            "image": "shopify://shop_images/Stay_Toasted_Car_Charm.png",
+            "alt_text": "",
+            "placeholder_text": "Image coming soon"
+          },
+          "blocks": {}
+        },
+        "gallery_image_Px4rfj": {
+          "type": "gallery-image",
+          "name": "t:general.gallery_image",
+          "settings": {
+            "image": "shopify://shop_images/LAYOUT_19.png",
+            "alt_text": "",
+            "placeholder_text": "Image coming soon"
+          },
+          "blocks": {}
+        },
         "gallery_image_qNTVh6": {
           "type": "gallery-image",
           "name": "t:general.gallery_image",
@@ -1242,7 +1272,7 @@
           "type": "gallery-image",
           "name": "t:general.gallery_image",
           "settings": {
-            "image": "shopify://shop_images/picz_9_f963d21f-6a59-433e-9c97-9eb18b624a4f.png",
+            "image": "shopify://shop_images/LAYOUT_15.png",
             "alt_text": "",
             "placeholder_text": "Image coming soon"
           },
@@ -1250,6 +1280,9 @@
         }
       },
       "block_order": [
+        "gallery_image_9Qy97E",
+        "gallery_image_JzHtkE",
+        "gallery_image_Px4rfj",
         "gallery_image_qNTVh6",
         "gallery_image_WQtMAb",
         "gallery_image_bbfa6t",
