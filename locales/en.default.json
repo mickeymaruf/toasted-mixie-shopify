@@ -154,6 +154,22 @@
       "stars": "Stars",
       "reviews": "Reviews",
       "members": "Members"
+    },
+    "store_locator": {
+      "search_label": "Enter a location",
+      "search_placeholder": "Enter a location",
+      "search_submit": "Search",
+      "use_my_location": "Use my location",
+      "view_on_map": "View on map",
+      "directions": "Get directions",
+      "distance": "{{ distance }} away",
+      "results_near": "Stores nearest to {{ location }}",
+      "searching": "Searching…",
+      "not_found": "We couldn’t find that location. Try a city or ZIP code.",
+      "geolocation_error": "We couldn’t get your location. Try entering a city or ZIP code.",
+      "your_location": "your location",
+      "map_label": "Map of stores",
+      "no_stores": "No stores yet."
     }
   },
   "footer": {
