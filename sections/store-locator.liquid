@@ -1,9 +1,9 @@
 {% comment %}
   Renders "Find Toasted Near You": a heading over a card that pairs a
-  searchable list of stores with an interactive map (Leaflet +
-  OpenStreetMap tiles, no API key). Each store is a block with name, address, phone and
+  searchable list of stores with an interactive map (Google Maps when an
+  API key is set, otherwise Leaflet + OpenStreetMap). Each store is a block with name, address, phone and
   coordinates. Searching a location geocodes it (OpenStreetMap Nominatim)
-  and sorts the stores by distance.
+  and sorts the stores nearest first.
 {% endcomment %}
 
 {%- liquid
@@ -27,7 +27,7 @@
 >
   <div class="mx-auto flex w-full max-w-[1240px] flex-col items-center gap-10 px-4 pt-10 pb-16 sm:px-8 md:gap-14 md:px-12 md:pt-14 md:pb-20 lg:gap-20 lg:px-[60px] lg:pt-[70px] lg:pb-[100px] xl:px-0">
     {% if section.settings.heading != blank %}
-      <{{ heading_tag }} class="store-locator__heading text-center font-[family-name:var(--font-heading--family)] text-[44px] leading-[1.05] font-bold tracking-[-0.01em] [word-spacing:0.12em] sm:text-[60px] md:text-[72px] lg:text-[93px]">
+      <{{ heading_tag }} class="store-locator__heading text-center font-[family-name:var(--font-heading--family)] text-[44px] leading-[1.05] font-bold sm:text-[60px] md:text-[72px] lg:text-[93px]">
         {{ section.settings.heading | escape }}
       </{{ heading_tag }}>
     {% endif %}
@@ -38,14 +38,7 @@
       data-default-lng="{{ section.settings.default_longitude }}"
       data-default-zoom="{{ section.settings.default_zoom }}"
       data-country="{{ section.settings.search_country | default: '' | downcase | escape }}"
-      data-msg-not-found="{{ 'sections.store_locator.not_found' | t | escape }}"
-      data-msg-searching="{{ 'sections.store_locator.searching' | t | escape }}"
-      data-msg-results="{{ 'sections.store_locator.results_near' | t: location: '__LOCATION__' | escape }}"
-      data-msg-geo-error="{{ 'sections.store_locator.geolocation_error' | t | escape }}"
-      data-msg-your-location="{{ 'sections.store_locator.your_location' | t | escape }}"
-      data-msg-directions="{{ 'sections.store_locator.directions' | t | escape }}"
-      data-msg-distance="{{ 'sections.store_locator.distance' | t: distance: '__DISTANCE__' | escape }}"
-      data-units="{{ section.settings.distance_units }}"
+      data-google-key="{{ section.settings.google_maps_api_key | strip | escape }}"
     >
       <div class="flex w-full flex-col gap-[10px] lg:h-[447px] lg:w-[400px] lg:shrink-0">
         <form class="store-locator__search relative flex w-full items-center rounded-full border-[3px] border-[var(--sl-ink)] bg-[var(--sl-panel-bg)]" role="search" data-search-form>
@@ -59,34 +52,12 @@
             autocomplete="off"
             enterkeyhint="search"
             placeholder="{{ 'sections.store_locator.search_placeholder' | t | escape }}"
-            class="min-w-0 flex-1 rounded-full bg-transparent py-[13px] pr-2 pl-4 text-[18px] leading-[1.2] text-[var(--sl-ink)] placeholder:text-[var(--sl-ink)] focus:outline-none md:text-[20px]"
+            class="min-w-0 flex-1 rounded-full bg-transparent p-4 text-[18px] leading-normal text-[var(--sl-ink)] placeholder:text-[var(--sl-ink)] focus:outline-none md:text-[20px]"
             data-search-input
           >
-          <button
-            type="button"
-            class="store-locator__icon-btn mr-1 flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full"
-            aria-label="{{ 'sections.store_locator.use_my_location' | t | escape }}"
-            title="{{ 'sections.store_locator.use_my_location' | t | escape }}"
-            data-locate
-          >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/>
-              <path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-            </svg>
-          </button>
-          <button
-            type="submit"
-            class="store-locator__icon-btn mr-[6px] flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[var(--sl-ink)] text-[var(--sl-panel-bg)]"
-            aria-label="{{ 'sections.store_locator.search_submit' | t | escape }}"
-          >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.4"/>
-              <path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
-            </svg>
-          </button>
         </form>
 
-        <p class="hidden px-2 text-[14px] leading-[1.3]" role="status" aria-live="polite" data-status></p>
+        <p class="hidden px-2 text-[14px] leading-[1.3]" role="status" aria-live="polite" data-status>{{ 'sections.store_locator.not_found' | t }}</p>
 
         <ul
           class="store-locator__list flex max-h-[420px] w-full flex-col gap-[15px] overflow-x-hidden overflow-y-auto overscroll-contain lg:max-h-none lg:min-h-0 lg:flex-1"
@@ -97,25 +68,18 @@
               {%- continue -%}
             {%- endif -%}
             {%- assign full_address = block.settings.address | strip_newlines -%}
-            {%- assign directions_query = block.settings.name | append: ', ' | append: full_address | url_encode -%}
             <li
-              class="store-locator__card flex w-full shrink-0 flex-col items-start gap-[15px] rounded-[11px] border-[3px] border-[var(--sl-ink)] bg-[var(--sl-card-bg)] p-5 transition-shadow duration-200 md:p-6"
+              class="store-locator__card flex w-full shrink-0 flex-col items-start gap-[15px] rounded-[11px] border-[3px] border-[var(--sl-ink)] bg-[var(--sl-card-bg)] p-5 md:p-6"
               data-store
-              data-id="{{ block.id }}"
               data-name="{{ block.settings.name | escape }}"
               data-address="{{ full_address | escape }}"
-              data-phone="{{ block.settings.phone | escape }}"
               data-lat="{{ block.settings.latitude | strip }}"
               data-lng="{{ block.settings.longitude | strip }}"
-              data-directions="https://www.google.com/maps/dir/?api=1&destination={{ directions_query }}"
               {{ block.shopify_attributes }}
             >
-              <div class="flex w-full items-start justify-between gap-3">
-                <h3 class="font-[family-name:var(--font-heading--family)] text-[22px] leading-[0.95] font-bold tracking-[-0.03em] md:text-[24px]">
-                  {{ block.settings.name | escape }}
-                </h3>
-                <span class="hidden shrink-0 text-[14px] leading-[1.3] whitespace-nowrap" data-distance></span>
-              </div>
+              <h3 class="font-[family-name:var(--font-heading--family)] text-[22px] leading-[0.95] font-bold md:text-[24px]">
+                {{ block.settings.name | escape }}
+              </h3>
 
               {% if full_address != blank %}
                 <p class="flex items-start gap-4 text-[16px] leading-[1.5]">
@@ -126,7 +90,7 @@
 
               {% if block.settings.phone != blank %}
                 {%- assign phone_digits = block.settings.phone | remove: ' ' | remove: '(' | remove: ')' | remove: '-' | remove: '.' -%}
-                <a href="tel:{{ phone_digits }}" class="flex items-start gap-[10px] text-[16px] leading-[1.5] hover:underline">
+                <a href="tel:{{ phone_digits }}" class="flex items-start gap-[10px] text-[16px] leading-[1.5]">
                   <img src="{{ 'icon-store-phone.svg' | asset_url }}" alt="" width="25" height="25" class="size-[25px] shrink-0" loading="lazy">
                   <span>{{ block.settings.phone | escape }}</span>
                 </a>
@@ -134,11 +98,11 @@
 
               <button
                 type="button"
-                class="store-locator__view group flex cursor-pointer items-center gap-[10px] text-[16px] leading-[1.5]"
+                class="store-locator__view flex cursor-pointer items-center gap-[10px] text-[16px] leading-[1.5]"
                 data-view
               >
-                <span class="group-hover:underline">{{ 'sections.store_locator.view_on_map' | t }}</span>
-                <img src="{{ 'icon-store-arrow.svg' | asset_url }}" alt="" width="19" height="15" class="h-[13.5px] w-[18px] shrink-0 transition-transform duration-200 group-hover:translate-x-1" loading="lazy">
+                <span>{{ 'sections.store_locator.view_on_map' | t }}</span>
+                <img src="{{ 'icon-store-arrow.svg' | asset_url }}" alt="" width="19" height="15" class="h-[13.5px] w-[18px] shrink-0" loading="lazy">
               </button>
             </li>
           {%- endfor -%}
@@ -188,34 +152,16 @@
     filter: drop-shadow(-3px 3px 2px rgb(0 0 0 / 0.11));
   }
 
-  .store-locator__search:focus-within {
-    box-shadow: 0 0 0 3px rgb(33 35 35 / 0.15);
-  }
-
   .store-locator__search input::-webkit-search-cancel-button {
-    cursor: pointer;
-  }
-
-  .store-locator__icon-btn {
-    transition: transform 0.15s ease, opacity 0.15s ease;
-  }
-
-  .store-locator__icon-btn:hover {
-    transform: scale(1.06);
-  }
-
-  .store-locator__icon-btn[aria-busy='true'] {
-    opacity: 0.5;
-    pointer-events: none;
+    display: none;
   }
 
   .store-locator__list {
-    scrollbar-width: thin;
-    scrollbar-color: var(--sl-ink) transparent;
+    scrollbar-width: none;
   }
 
-  .store-locator__card.is-active {
-    box-shadow: -4px 4px 0 var(--sl-ink);
+  .store-locator__list::-webkit-scrollbar {
+    display: none;
   }
 
   .store-locator__card[hidden] {
@@ -241,37 +187,11 @@
   .store-locator__marker svg {
     display: block;
     filter: drop-shadow(0 2px 2px rgb(0 0 0 / 0.3));
-    transition: transform 0.15s ease;
-    transform-origin: 50% 100%;
   }
 
-  .store-locator__marker.is-active svg {
-    transform: scale(1.25);
-  }
-
-  .store-locator__you {
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    background: #2a6df4;
-    border: 3px solid #fff;
-    box-shadow: 0 0 0 6px rgb(42 109 244 / 0.25);
-  }
-
-  .store-locator .leaflet-popup-content-wrapper {
-    border-radius: 11px;
-    border: 3px solid var(--sl-ink);
-    background: var(--sl-panel-bg);
-    color: var(--sl-ink);
-    box-shadow: -3px 3px 0 var(--sl-ink);
-  }
-
-  .store-locator .leaflet-popup-tip {
-    background: var(--sl-ink);
-  }
-
-  .store-locator .leaflet-popup-content {
-    margin: 14px 16px;
+  .store-locator__popup {
+    color: #212323;
+    font-family: var(--font-primary--family);
     font-size: 14px;
     line-height: 1.4;
   }
@@ -279,19 +199,9 @@
   .store-locator__popup-name {
     display: block;
     margin-bottom: 4px;
-    font-family: var(--font-heading--family);
-    font-size: 18px;
-    font-weight: 700;
-    line-height: 1;
+    font-weight: 600;
   }
 
-  .store-locator__popup-link {
-    display: inline-block;
-    margin-top: 8px;
-    color: var(--sl-ink) !important;
-    font-weight: 500;
-    text-decoration: underline;
-  }
 {% endstylesheet %}
 
 {% javascript %}
@@ -301,34 +211,61 @@
     const LEAFLET_VERSION = '1.9.4';
     const LEAFLET_CSS = `https://cdn.jsdelivr.net/npm/leaflet@${LEAFLET_VERSION}/dist/leaflet.css`;
     const LEAFLET_JS = `https://cdn.jsdelivr.net/npm/leaflet@${LEAFLET_VERSION}/dist/leaflet.js`;
-    const TILE_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
-    const TILE_ATTRIBUTION =
+    const OSM_TILE_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+    const OSM_ATTRIBUTION =
       '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors';
-    const GEOCODE_URL = 'https://nominatim.openstreetmap.org/search';
-    const GEOCODE_CACHE_KEY = 'store-locator:geocode:v1';
+    const NOMINATIM_URL = 'https://nominatim.openstreetmap.org/search';
+    const GEOCODE_CACHE_KEY = 'store-locator:geocode:v2';
+
+    function loadScript(src) {
+      return new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = src;
+        script.async = true;
+        script.onload = resolve;
+        script.onerror = () => reject(new Error(`Failed to load ${src}`));
+        document.head.appendChild(script);
+      });
+    }
 
     let leafletPromise;
     function loadLeaflet() {
       if (window.L && window.L.map) return Promise.resolve(window.L);
-      if (leafletPromise) return leafletPromise;
-      leafletPromise = new Promise((resolve, reject) => {
+      if (!leafletPromise) {
         if (!document.querySelector(`link[href="${LEAFLET_CSS}"]`)) {
           const link = document.createElement('link');
           link.rel = 'stylesheet';
           link.href = LEAFLET_CSS;
           document.head.appendChild(link);
         }
-        const script = document.createElement('script');
-        script.src = LEAFLET_JS;
-        script.async = true;
-        script.onload = () => resolve(window.L);
-        script.onerror = () => {
-          leafletPromise = null;
-          reject(new Error('Leaflet failed to load'));
-        };
-        document.head.appendChild(script);
-      });
+        leafletPromise = loadScript(LEAFLET_JS)
+          .then(() => window.L)
+          .catch((error) => {
+            leafletPromise = null;
+            throw error;
+          });
+      }
       return leafletPromise;
+    }
+
+    let googlePromise;
+    function loadGoogleMaps(apiKey) {
+      if (window.google && window.google.maps && window.google.maps.Map) return Promise.resolve(window.google.maps);
+      if (!googlePromise) {
+        googlePromise = new Promise((resolve, reject) => {
+          const callback = `__storeLocatorGoogleReady${Date.now()}`;
+          window[callback] = () => {
+            delete window[callback];
+            resolve(window.google.maps);
+          };
+          const params = new URLSearchParams({ key: apiKey, v: 'weekly', loading: 'async', callback });
+          loadScript(`https://maps.googleapis.com/maps/api/js?${params}`).catch((error) => {
+            googlePromise = null;
+            reject(error);
+          });
+        });
+      }
+      return googlePromise;
     }
 
     function readCache() {
@@ -349,25 +286,33 @@
       }
     }
 
-    async function geocode(query, country) {
-      const key = `${country || ''}|${query.trim().toLowerCase()}`;
-      const cache = readCache();
-      if (cache[key]) return cache[key];
+    async function geocodeNominatim(query, country) {
       const params = new URLSearchParams({ q: query, format: 'jsonv2', limit: '1', addressdetails: '0' });
       if (country) params.set('countrycodes', country);
-      const response = await fetch(`${GEOCODE_URL}?${params}`, {
+      const response = await fetch(`${NOMINATIM_URL}?${params}`, {
         headers: { Accept: 'application/json', 'Accept-Language': document.documentElement.lang || 'en' },
       });
       if (!response.ok) throw new Error('Geocoding failed');
       const results = await response.json();
       if (!results.length) return null;
-      const result = {
-        lat: parseFloat(results[0].lat),
-        lng: parseFloat(results[0].lon),
-        label: results[0].display_name,
-      };
-      writeCache(key, result);
-      return result;
+      return { lat: parseFloat(results[0].lat), lng: parseFloat(results[0].lon) };
+    }
+
+    function geocodeGoogle(maps, query, country) {
+      return new Promise((resolve, reject) => {
+        const request = { address: query };
+        if (country) request.componentRestrictions = { country };
+        new maps.Geocoder().geocode(request, (results, status) => {
+          if (status === 'OK' && results.length) {
+            const location = results[0].geometry.location;
+            resolve({ lat: location.lat(), lng: location.lng() });
+          } else if (status === 'ZERO_RESULTS') {
+            resolve(null);
+          } else {
+            reject(new Error(`Google geocoder: ${status}`));
+          }
+        });
+      });
     }
 
     function distanceKm(a, b) {
@@ -384,8 +329,130 @@
       return div.innerHTML;
     }
 
-    const PIN_SVG =
-      '<svg width="34" height="46" viewBox="0 0 34 46" aria-hidden="true"><path d="M17 1.5C8.4 1.5 1.5 8.2 1.5 16.6c0 11.2 13.2 25.3 14.4 26.6.6.6 1.6.6 2.2 0 1.2-1.3 14.4-15.4 14.4-26.6C32.5 8.2 25.6 1.5 17 1.5Z" fill="#551F36" stroke="#212323" stroke-width="3"/><circle cx="17" cy="16.5" r="6" fill="#F6F1EC"/></svg>';
+    function popupHtml(store) {
+      return `<div class="store-locator__popup"><span class="store-locator__popup-name">${escapeHtml(store.name)}</span>${escapeHtml(store.address)}</div>`;
+    }
+
+    /* Google Maps: default red pins and info windows, no on-map controls. */
+    class GoogleProvider {
+      constructor(maps, el, center, zoom) {
+        this.maps = maps;
+        this.map = new maps.Map(el, {
+          center: { lat: center[0], lng: center[1] },
+          zoom,
+          disableDefaultUI: true,
+          clickableIcons: false,
+          gestureHandling: 'cooperative',
+        });
+        this.infoWindow = new maps.InfoWindow({ maxWidth: 260 });
+      }
+
+      addMarker(store, onClick) {
+        const marker = new this.maps.Marker({ position: { lat: store.lat, lng: store.lng }, map: this.map, title: store.name });
+        marker.addListener('click', () => {
+          this.openPopup(store);
+          onClick();
+        });
+        return marker;
+      }
+
+      openPopup(store) {
+        this.infoWindow.setContent(popupHtml(store));
+        this.infoWindow.open({ map: this.map, anchor: store.marker });
+      }
+
+      closePopup() {
+        this.infoWindow.close();
+      }
+
+      focus(store) {
+        this.map.panTo({ lat: store.lat, lng: store.lng });
+        if (this.map.getZoom() < 15) this.map.setZoom(15);
+        this.openPopup(store);
+      }
+
+      fit(points) {
+        if (points.length === 1) {
+          this.map.setCenter({ lat: points[0][0], lng: points[0][1] });
+          this.map.setZoom(14);
+          return;
+        }
+        const bounds = new this.maps.LatLngBounds();
+        points.forEach(([lat, lng]) => bounds.extend({ lat, lng }));
+        this.map.fitBounds(bounds, 48);
+        this.maps.event.addListenerOnce(this.map, 'idle', () => {
+          if (this.map.getZoom() > 14) this.map.setZoom(14);
+        });
+      }
+
+      geocode(query, country) {
+        return geocodeGoogle(this.maps, query, country).catch(() => geocodeNominatim(query, country));
+      }
+
+      resize() {}
+
+      destroy() {}
+    }
+
+    /* Fallback when no Google Maps API key is set: Leaflet + OpenStreetMap tiles. */
+    class LeafletProvider {
+      constructor(L, el, center, zoom) {
+        this.L = L;
+        this.map = L.map(el, { center, zoom, scrollWheelZoom: false, zoomControl: false });
+        L.tileLayer(OSM_TILE_URL, {
+          attribution: OSM_ATTRIBUTION,
+          maxZoom: 19,
+          crossOrigin: true,
+          referrerPolicy: 'strict-origin-when-cross-origin',
+        }).addTo(this.map);
+        // Wheel zoom only after the visitor clicks the map, so page scrolling isn't hijacked.
+        this.map.on('focus click', () => this.map.scrollWheelZoom.enable());
+        el.addEventListener('mouseleave', () => this.map && this.map.scrollWheelZoom.disable());
+        this.icon = L.divIcon({
+          className: 'store-locator__marker',
+          html: '<svg width="27" height="43" viewBox="0 0 27 43" aria-hidden="true"><path d="M13.5 1C6.6 1 1 6.4 1 13.1c0 9.4 11 20.5 12.1 28.1.1.5.7.5.8 0C15 33.6 26 22.5 26 13.1 26 6.4 20.4 1 13.5 1Z" fill="#EA4335" stroke="#B31412"/><circle cx="13.5" cy="13.5" r="4.5" fill="#B31412"/></svg>',
+          iconSize: [27, 43],
+          iconAnchor: [13.5, 42],
+          popupAnchor: [0, -38],
+        });
+      }
+
+      addMarker(store, onClick) {
+        const marker = this.L.marker([store.lat, store.lng], { icon: this.icon, title: store.name, alt: store.name }).addTo(this.map);
+        marker.bindPopup(popupHtml(store), { maxWidth: 260, autoPanPadding: [24, 24] });
+        marker.on('click', onClick);
+        return marker;
+      }
+
+      closePopup() {
+        this.map.closePopup();
+      }
+
+      focus(store) {
+        this.map.flyTo([store.lat, store.lng], Math.max(this.map.getZoom(), 15), { duration: 0.6 });
+        this.map.once('moveend', () => store.marker.openPopup());
+      }
+
+      fit(points) {
+        if (points.length === 1) {
+          this.map.setView(points[0], 14);
+          return;
+        }
+        this.map.fitBounds(this.L.latLngBounds(points), { padding: [48, 48], maxZoom: 14 });
+      }
+
+      geocode(query, country) {
+        return geocodeNominatim(query, country);
+      }
+
+      resize() {
+        this.map.invalidateSize();
+      }
+
+      destroy() {
+        this.map.remove();
+      }
+    }
 
     class StoreLocator extends HTMLElement {
       connectedCallback() {
@@ -397,25 +464,19 @@
         this.form = this.querySelector('[data-search-form]');
         this.input = this.querySelector('[data-search-input]');
         this.statusEl = this.querySelector('[data-status]');
-        this.locateBtn = this.querySelector('[data-locate]');
-        this.units = this.dataset.units === 'km' ? 'km' : 'mi';
 
         this.stores = Array.from(this.querySelectorAll('[data-store]')).map((el, index) => ({
           el,
           index,
-          id: el.dataset.id,
           name: el.dataset.name,
           address: el.dataset.address,
-          phone: el.dataset.phone,
-          directions: el.dataset.directions,
           lat: parseFloat(el.dataset.lat),
           lng: parseFloat(el.dataset.lng),
-          distanceEl: el.querySelector('[data-distance]'),
           marker: null,
         }));
 
         this.stores.forEach((store) => {
-          store.el.querySelector('[data-view]')?.addEventListener('click', () => this.focusStore(store, { scrollList: false, scrollPage: true }));
+          store.el.querySelector('[data-view]')?.addEventListener('click', () => this.focusStore(store, { scrollPage: true }));
         });
 
         this.form.addEventListener('submit', (event) => {
@@ -427,112 +488,90 @@
           if (!this.input.value.trim()) this.resetSearch();
         });
 
-        this.locateBtn?.addEventListener('click', () => this.locate());
-
-        const start = () => {
-          this.initMap().catch((error) => console.error('[store-locator]', error));
-        };
-
         if ('IntersectionObserver' in window) {
           this.observer = new IntersectionObserver(
             (entries) => {
               if (entries.some((entry) => entry.isIntersecting)) {
                 this.observer.disconnect();
-                start();
+                this.initMap().catch((error) => console.error('[store-locator]', error));
               }
             },
             { rootMargin: '400px' }
           );
           this.observer.observe(this);
         } else {
-          start();
+          this.initMap().catch((error) => console.error('[store-locator]', error));
         }
       }
 
       disconnectedCallback() {
         this.observer?.disconnect();
         this.resizeObserver?.disconnect();
-        if (this.map) {
-          this.map.remove();
-          this.map = null;
-        }
+        this.provider?.destroy();
+        this.provider = null;
+        this.mapPromise = null;
         this._init = false;
       }
 
-      async initMap() {
-        const L = await loadLeaflet();
-        if (this.map || !this.isConnected) return;
+      initMap() {
+        if (!this.mapPromise) {
+          this.mapPromise = this.createMap().catch((error) => {
+            this.mapPromise = null;
+            throw error;
+          });
+        }
+        return this.mapPromise;
+      }
+
+      async createMap() {
+        const center = [parseFloat(this.dataset.defaultLat) || 25.79, parseFloat(this.dataset.defaultLng) || -80.21];
+        const zoom = parseInt(this.dataset.defaultZoom, 10) || 11;
+        const apiKey = (this.dataset.googleKey || '').trim();
+
+        let provider;
+        if (apiKey) {
+          const maps = await loadGoogleMaps(apiKey);
+          if (!this.isConnected) return;
+          provider = new GoogleProvider(maps, this.mapEl, center, zoom);
+        } else {
+          const L = await loadLeaflet();
+          if (!this.isConnected) return;
+          provider = new LeafletProvider(L, this.mapEl, center, zoom);
+        }
+        this.provider = provider;
 
         await this.resolveMissingCoordinates();
 
-        const defaultCenter = [
-          parseFloat(this.dataset.defaultLat) || 25.79,
-          parseFloat(this.dataset.defaultLng) || -80.21,
-        ];
-        const defaultZoom = parseInt(this.dataset.defaultZoom, 10) || 11;
-
-        this.map = L.map(this.mapEl, {
-          center: defaultCenter,
-          zoom: defaultZoom,
-          scrollWheelZoom: false,
-          zoomControl: true,
-        });
-
-        L.tileLayer(TILE_URL, {
-          attribution: TILE_ATTRIBUTION,
-          maxZoom: 19,
-          crossOrigin: true,
-          referrerPolicy: 'strict-origin-when-cross-origin',
-        }).addTo(this.map);
-
-        // Allow wheel zoom only after the visitor interacts with the map, so page scrolling isn't hijacked.
-        this.map.on('focus click', () => this.map.scrollWheelZoom.enable());
-        this.mapEl.addEventListener('mouseleave', () => this.map && this.map.scrollWheelZoom.disable());
-
-        const icon = L.divIcon({
-          className: 'store-locator__marker',
-          html: PIN_SVG,
-          iconSize: [34, 46],
-          iconAnchor: [17, 44],
-          popupAnchor: [0, -40],
-        });
-
         this.stores.forEach((store) => {
-          if (!this.hasCoords(store)) return;
-          store.marker = L.marker([store.lat, store.lng], {
-            icon,
-            title: store.name,
-            alt: store.name,
-            riseOnHover: true,
-            keyboard: true,
-          }).addTo(this.map);
-          store.marker.bindPopup(() => this.popupHtml(store), { maxWidth: 260, autoPanPadding: [24, 24] });
-          store.marker.on('click', () => this.setActive(store, { scrollList: true }));
-          store.marker.on('popupclose', () => {
-            if (this.activeStore === store) this.setActive(null);
-          });
+          if (this.hasCoords(store)) store.marker = provider.addMarker(store, () => this.scrollListTo(store));
         });
 
-        this.fitToStores(this.visibleStores());
+        this.fitTo(this.visibleStores());
 
-        // Leaflet measures its container once; re-measure if the layout changes (tabs, resize, editor).
+        // Re-measure if the layout changes (Leaflet measures its container once).
         if ('ResizeObserver' in window) {
-          this.resizeObserver = new ResizeObserver(() => this.map && this.map.invalidateSize());
+          this.resizeObserver = new ResizeObserver(() => this.provider && this.provider.resize());
           this.resizeObserver.observe(this.mapEl);
         }
+      }
 
-        if (this.pendingFocus) {
-          const pending = this.pendingFocus;
-          this.pendingFocus = null;
-          this.focusStore(pending, { scrollList: false });
-        }
+      geocode(query) {
+        const country = this.dataset.country;
+        const key = `${country || ''}|${query.trim().toLowerCase()}`;
+        const cache = readCache();
+        if (cache[key]) return Promise.resolve(cache[key]);
+        const lookup = this.provider ? this.provider.geocode(query, country) : geocodeNominatim(query, country);
+        return lookup.then((result) => {
+          if (result) writeCache(key, result);
+          return result;
+        });
       }
 
       async resolveMissingCoordinates() {
         const missing = this.stores.filter((store) => !this.hasCoords(store) && store.address);
         for (const store of missing) {
           try {
-            const result = await geocode(store.address, this.dataset.country);
+            const result = await this.geocode(store.address);
             if (result) {
               store.lat = result.lat;
               store.lng = result.lng;
@@ -551,75 +590,36 @@
         return this.stores.filter((store) => !store.el.hidden && this.hasCoords(store));
       }
 
-      fitToStores(stores, extraPoint) {
-        if (!this.map) return;
+      fitTo(stores, extraPoint) {
+        if (!this.provider) return;
         const points = stores.map((store) => [store.lat, store.lng]);
         if (extraPoint) points.push(extraPoint);
-        if (points.length === 0) return;
-        if (points.length === 1) {
-          this.map.setView(points[0], 14);
-          return;
-        }
-        this.map.fitBounds(window.L.latLngBounds(points), { padding: [48, 48], maxZoom: 14 });
+        if (points.length) this.provider.fit(points);
       }
 
-      popupHtml(store) {
-        const phone = store.phone
-          ? `<br><a href="tel:${escapeHtml(store.phone.replace(/[^\d+]/g, ''))}" style="color:inherit">${escapeHtml(store.phone)}</a>`
-          : '';
-        return `<span class="store-locator__popup-name">${escapeHtml(store.name)}</span>${escapeHtml(store.address)}${phone}<br><a class="store-locator__popup-link" href="${escapeHtml(store.directions)}" target="_blank" rel="noopener">${escapeHtml(this.dataset.msgDirections)}</a>`;
+      scrollListTo(store) {
+        const top = store.el.offsetTop - this.listEl.offsetTop;
+        this.listEl.scrollTo({ top, behavior: 'smooth' });
       }
 
-      setActive(store, { scrollList = false } = {}) {
-        this.activeStore = store;
-        this.stores.forEach((item) => {
-          const active = item === store;
-          item.el.classList.toggle('is-active', active);
-          item.marker?.getElement()?.classList.toggle('is-active', active);
-        });
-        if (store && scrollList) {
-          const list = this.listEl;
-          const top = store.el.offsetTop - list.offsetTop - 4;
-          list.scrollTo({ top, behavior: 'smooth' });
-        }
-      }
-
-      focusStore(store, { scrollList = false, scrollPage = false } = {}) {
+      async focusStore(store, { scrollPage = false } = {}) {
         if (scrollPage) {
           const rect = this.mapEl.getBoundingClientRect();
           if (rect.top < 0 || rect.bottom > window.innerHeight) {
             this.mapEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
           }
         }
-        if (!this.map) {
-          this.pendingFocus = store;
-          this.initMap().catch((error) => console.error('[store-locator]', error));
+        try {
+          await this.initMap();
+        } catch (error) {
+          console.error('[store-locator]', error);
           return;
         }
-        if (!this.hasCoords(store) || !store.marker) {
-          this.showStatus(this.dataset.msgNotFound);
-          return;
-        }
-        this.setActive(store, { scrollList });
-        const targetZoom = Math.max(this.map.getZoom(), 15);
-        this.map.flyTo([store.lat, store.lng], targetZoom, { duration: 0.6 });
-        this.map.once('moveend', () => store.marker.openPopup());
+        if (store.marker) this.provider.focus(store);
       }
 
-      showStatus(message) {
-        if (!message) {
-          this.statusEl.textContent = '';
-          this.statusEl.classList.add('hidden');
-          return;
-        }
-        this.statusEl.textContent = message;
-        this.statusEl.classList.remove('hidden');
-      }
-
-      formatDistance(km) {
-        const value = this.units === 'km' ? km : km * 0.621371;
-        const rounded = value < 10 ? value.toFixed(1) : Math.round(value).toString();
-        return this.dataset.msgDistance.replace('__DISTANCE__', `${rounded} ${this.units}`);
+      showNotFound(show) {
+        this.statusEl.classList.toggle('hidden', !show);
       }
 
       textMatches(store, query) {
@@ -631,21 +631,18 @@
           .every((word) => haystack.includes(word));
       }
 
+      restoreOrder() {
+        [...this.stores].sort((a, b) => a.index - b.index).forEach((store) => this.listEl.appendChild(store.el));
+      }
+
       resetSearch() {
-        this.showStatus('');
+        this.showNotFound(false);
         this.stores.forEach((store) => {
           store.el.hidden = false;
-          store.distanceEl.classList.add('hidden');
-          store.distanceEl.textContent = '';
         });
-        [...this.stores].sort((a, b) => a.index - b.index).forEach((store) => this.listEl.appendChild(store.el));
-        if (this.userMarker) {
-          this.userMarker.remove();
-          this.userMarker = null;
-        }
-        this.map?.closePopup();
-        this.setActive(null);
-        this.fitToStores(this.visibleStores());
+        this.restoreOrder();
+        this.provider?.closePopup();
+        this.fitTo(this.visibleStores());
         this.listEl.scrollTo({ top: 0 });
       }
 
@@ -655,108 +652,49 @@
           this.resetSearch();
           return;
         }
+        this.showNotFound(false);
 
         // A query that names a store (e.g. "Wynwood", "Doral") filters the list directly.
         const direct = this.stores.filter((store) => this.textMatches(store, query));
         if (direct.length) {
           this.stores.forEach((store) => {
             store.el.hidden = !direct.includes(store);
-            store.distanceEl.classList.add('hidden');
           });
-          this.showStatus('');
-          if (this.userMarker) {
-            this.userMarker.remove();
-            this.userMarker = null;
-          }
-          await this.ensureMap();
-          if (direct.length === 1) {
-            this.focusStore(direct[0], { scrollList: true });
-          } else {
-            this.map?.closePopup();
-            this.fitToStores(this.visibleStores());
-          }
+          this.restoreOrder();
           this.listEl.scrollTo({ top: 0 });
+          if (direct.length === 1) {
+            this.focusStore(direct[0]);
+          } else {
+            await this.initMap().catch(() => {});
+            this.provider?.closePopup();
+            this.fitTo(this.visibleStores());
+          }
           return;
         }
 
-        // Otherwise treat it as a place (city, ZIP, address) and sort stores by distance.
-        this.showStatus(this.dataset.msgSearching);
-        this.form.setAttribute('aria-busy', 'true');
+        // Otherwise treat it as a place (city, ZIP, address) and sort stores nearest first.
+        await this.initMap().catch(() => {});
+        let place = null;
         try {
-          const place = await geocode(query, this.dataset.country);
-          if (!place) {
-            this.showStatus(this.dataset.msgNotFound);
-            return;
-          }
-          await this.sortByDistance(place, query);
+          place = await this.geocode(query);
         } catch (error) {
           console.error('[store-locator]', error);
-          this.showStatus(this.dataset.msgNotFound);
-        } finally {
-          this.form.removeAttribute('aria-busy');
         }
-      }
+        if (!place) {
+          this.showNotFound(true);
+          return;
+        }
 
-      async ensureMap() {
-        if (!this.map) await this.initMap();
-      }
-
-      async sortByDistance(place, label) {
-        await this.ensureMap();
-        const L = window.L;
         this.stores.forEach((store) => {
           store.el.hidden = false;
           store.distance = this.hasCoords(store) ? distanceKm(place, store) : Infinity;
         });
         const sorted = [...this.stores].sort((a, b) => a.distance - b.distance);
-        sorted.forEach((store) => {
-          this.listEl.appendChild(store.el);
-          if (Number.isFinite(store.distance)) {
-            store.distanceEl.textContent = this.formatDistance(store.distance);
-            store.distanceEl.classList.remove('hidden');
-          }
-        });
+        sorted.forEach((store) => this.listEl.appendChild(store.el));
         this.listEl.scrollTo({ top: 0 });
 
-        this.showStatus(this.dataset.msgResults.replace('__LOCATION__', label));
-
-        if (this.map && L) {
-          if (this.userMarker) this.userMarker.remove();
-          this.userMarker = L.marker([place.lat, place.lng], {
-            icon: L.divIcon({ className: 'store-locator__you', iconSize: [18, 18] }),
-            title: this.dataset.msgYourLocation,
-            keyboard: false,
-            interactive: false,
-          }).addTo(this.map);
-          this.map.closePopup();
-          this.setActive(null);
-          const nearest = sorted.filter((store) => this.hasCoords(store)).slice(0, 3);
-          this.fitToStores(nearest, [place.lat, place.lng]);
-        }
-      }
-
-      locate() {
-        if (!navigator.geolocation) {
-          this.showStatus(this.dataset.msgGeoError);
-          return;
-        }
-        this.locateBtn.setAttribute('aria-busy', 'true');
-        this.showStatus(this.dataset.msgSearching);
-        navigator.geolocation.getCurrentPosition(
-          (position) => {
-            this.locateBtn.removeAttribute('aria-busy');
-            this.input.value = '';
-            this.sortByDistance(
-              { lat: position.coords.latitude, lng: position.coords.longitude },
-              this.dataset.msgYourLocation
-            );
-          },
-          () => {
-            this.locateBtn.removeAttribute('aria-busy');
-            this.showStatus(this.dataset.msgGeoError);
-          },
-          { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 }
-        );
+        this.provider?.closePopup();
+        this.fitTo(sorted.filter((store) => this.hasCoords(store)).slice(0, 3), [place.lat, place.lng]);
       }
     }
 
@@ -781,6 +719,12 @@
     {
       "type": "header",
       "content": "t:general.map"
+    },
+    {
+      "type": "text",
+      "id": "google_maps_api_key",
+      "label": "t:labels.google_maps_api_key",
+      "info": "t:labels.google_maps_api_key_info"
     },
     {
       "type": "text",
@@ -810,16 +754,6 @@
       "label": "t:labels.search_country",
       "info": "t:labels.search_country_info",
       "default": "us"
-    },
-    {
-      "type": "select",
-      "id": "distance_units",
-      "label": "t:labels.distance_units",
-      "options": [
-        { "value": "mi", "label": "t:options.distance_units.miles" },
-        { "value": "km", "label": "t:options.distance_units.kilometers" }
-      ],
-      "default": "mi"
     },
     {
       "type": "header",

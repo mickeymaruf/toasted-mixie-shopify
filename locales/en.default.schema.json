@@ -485,7 +485,6 @@
     "default_zoom": "Default map zoom",
     "search_country": "Search country code",
     "search_country_info": "Two-letter country code to limit location search (e.g. us). Leave blank to search worldwide.",
-    "distance_units": "Distance units",
     "heading_outline_color": "Heading outline color",
     "panel_background_color": "Panel background",
     "store_name": "Store name",
@@ -493,7 +492,9 @@
     "phone": "Phone",
     "latitude": "Latitude",
     "longitude": "Longitude",
-    "coordinates_info": "Optional. If blank, the address is located automatically. Add exact coordinates for the most accurate pin."
+    "coordinates_info": "Optional. If blank, the address is located automatically. Add exact coordinates for the most accurate pin.",
+    "google_maps_api_key": "Google Maps API key",
+    "google_maps_api_key_info": "Enables Google Maps. Enable the Maps JavaScript API and Geocoding API for this key and restrict it to your store domains. Leave blank to use OpenStreetMap."
   },
   "options": {
     "perk_icon": {
@@ -590,10 +591,6 @@
       "chill": "Slide 1: The Chill Drink",
       "trial": "Slide 2: Free trial pack",
       "subscribe": "Slide 3: Subscribe & save"
-    },
-    "distance_units": {
-      "miles": "Miles",
-      "kilometers": "Kilometers"
     }
   },
   "sections": {

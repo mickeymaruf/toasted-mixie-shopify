@@ -46,7 +46,6 @@
         "default_longitude": "-80.21",
         "default_zoom": 11,
         "search_country": "us",
-        "distance_units": "mi",
         "background_color": "#9ab2d5",
         "heading_color": "#f6f1ec",
         "heading_outline_color": "#551f36",
