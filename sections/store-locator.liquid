@@ -260,6 +260,7 @@
   }
 
   .sl__card[hidden],
+  .sl__list[hidden],
   .sl__empty[hidden] {
     display: none;
   }
@@ -405,6 +406,14 @@
       max-height: none;
     }
 
+    .sl__empty {
+      display: flex;
+      flex: 1 1 auto;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
     .sl__map {
       flex: 1 1 0;
       height: 447px;
@@ -451,6 +460,7 @@
           if (match) matches += 1;
         });
         this.empty.hidden = matches > 0;
+        this.list.hidden = matches === 0;
         this.list.scrollTop = 0;
       }
 
