@@ -1,59 +1,47 @@
 {
   "sections": {
-    "main": {
-      "type": "page",
-      "disabled": true,
-      "settings": {}
-    },
     "store_locator": {
       "type": "store-locator",
-      "blocks": {
-        "store_wynwood": {
-          "type": "store",
-          "settings": {
-            "name": "Mr. Baguette, Wynwood",
-            "address": "2601 N Miami Ave Miami, FL 33137",
-            "phone": "(786) 977-8568",
-            "latitude": "25.80175",
-            "longitude": "-80.19489"
-          }
-        },
-        "store_south_beach": {
-          "type": "store",
-          "settings": {
-            "name": "Mr. Baguette, South Beach",
-            "address": "910 West Ave Ste A Miami Beach, FL 33139",
-            "phone": "(754) 755-6726",
-            "latitude": "25.77983",
-            "longitude": "-80.14277"
-          }
-        },
-        "store_doral": {
-          "type": "store",
-          "settings": {
-            "name": "Mr. Baguette, Doral",
-            "address": "5001 NW 72nd Ave Miami, FL 33166",
-            "phone": "(305) 888-7072",
-            "latitude": "25.81920",
-            "longitude": "-80.31310"
-          }
-        }
-      },
-      "block_order": ["store_wynwood", "store_south_beach", "store_doral"],
       "settings": {
         "heading": "Find Toasted Near You",
-        "default_latitude": "25.79",
-        "default_longitude": "-80.21",
-        "default_zoom": 11,
-        "search_country": "us",
+        "search_placeholder": "Enter a Location",
+        "view_on_map_label": "View On Map",
+        "no_results_text": "No stores found.",
+        "map_title": "Map",
         "background_color": "#9ab2d5",
         "heading_color": "#f6f1ec",
         "heading_outline_color": "#551f36",
         "panel_background_color": "#f6f1ec",
         "card_background_color": "#f9d5c0",
         "text_color": "#212323"
-      }
+      },
+      "blocks": {
+        "store_1": {
+          "type": "store",
+          "settings": {
+            "name": "Mr. Baguette, Wynwood",
+            "address": "2601 N Miami Ave",
+            "city_state_zip": "Miami, FL 33137",
+            "phone": "(786) 977-8568"
+          }
+        },
+        "store_2": {
+          "type": "store",
+          "settings": {
+            "name": "Mr. Baguette, South Beach",
+            "address": "910 West Ave Ste A",
+            "city_state_zip": "Miami Beach, FL 33139",
+            "phone": "(754) 755-6726"
+          }
+        }
+      },
+      "block_order": [
+        "store_1",
+        "store_2"
+      ]
     }
   },
-  "order": ["main", "store_locator"]
+  "order": [
+    "store_locator"
+  ]
 }

@@ -154,14 +154,6 @@
       "stars": "Stars",
       "reviews": "Reviews",
       "members": "Members"
-    },
-    "store_locator": {
-      "search_label": "Enter a location",
-      "search_placeholder": "Enter a location",
-      "view_on_map": "View on map",
-      "not_found": "We couldn’t find that location. Try a city or ZIP code.",
-      "map_label": "Map of stores",
-      "no_stores": "No stores yet."
     }
   },
   "footer": {
